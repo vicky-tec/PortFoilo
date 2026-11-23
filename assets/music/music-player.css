@@ -237,6 +237,14 @@
   transition: opacity 0.3s ease;
 }
 
+.vinyl-label-placeholder {
+  display: block;
+  background:
+    radial-gradient(circle at 35% 35%, rgba(27, 196, 248, 0.18), transparent 28%),
+    radial-gradient(circle at 70% 70%, rgba(168, 85, 247, 0.18), transparent 32%),
+    linear-gradient(135deg, #101827, #090b12);
+}
+
 /* Center Spindle Hole */
 .vinyl-spindle-hole {
   position: absolute;

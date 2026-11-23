@@ -6,20 +6,6 @@
 
 window.VICKY_MUSIC_COLLECTION = [
   {
-    id: "track-01",
-    title: "Cybernetic Latent Drift",
-    artist: "Vicky Raj",
-    genre: "AI Original",
-    category: "ai-original",
-    year: "2026",
-    bpm: 128,
-    key: "D Minor",
-    description: "Punchy 808 sidechain kick, analog Prophet-5 chords, and rolling 16th-note arp bassline with nostalgic tape warmth.",
-    cover: "assets/music/covers/cybernetic-drift.svg",
-    audio: "no-batidao-zxkai.mp3",
-    accentColor: "#1bc4f8"
-  },
-  {
     id: "track-02",
     title: "Latent Dreams of Mithila",
     artist: "Vicky Raj",

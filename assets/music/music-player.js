@@ -35,7 +35,12 @@
       this.renderPlayer(container);
       this.bindDOMElements(container);
       this.attachEvents();
-      this.loadTrack(0, false); // Load first track without autoplaying
+      const firstPlayableIndex = this.tracks.findIndex(track => Boolean(track.audio));
+      if (firstPlayableIndex >= 0) {
+        this.loadTrack(firstPlayableIndex, false); // Load first real track without autoplaying
+      } else {
+        this.renderEmptyState();
+      }
       this.renderCollection();
     }
 
@@ -70,7 +75,7 @@
                 
                 <!-- Center Album Label -->
                 <div class="vinyl-label">
-                  <img src="assets/music/covers/cybernetic-drift.svg" alt="Album Art" class="vinyl-label-art" id="vinylLabelArt" />
+                  <div class="vinyl-label-art vinyl-label-placeholder" id="vinylLabelArt" aria-label="No album artwork selected"></div>
                   <div class="vinyl-spindle-hole"></div>
                 </div>
               </div>
@@ -100,15 +105,12 @@
                   <span class="turntable-rpm-pill">33⅓ RPM STEREO</span>
                 </div>
               </div>
-
               <div>
-                <h3 class="player-track-title" id="playerTitle">Cybernetic Latent Drift</h3>
-                <div class="player-artist-name" id="playerArtist">Vicky Raj &bull; 2026</div>
+                <h3 class="player-track-title" id="playerTitle">No track selected</h3>
+                <div class="player-artist-name" id="playerArtist">Vicky Raj &bull; AI Music</div>
               </div>
 
-              <div class="player-description-box" id="playerDescription">
-                Punchy 808 sidechain kick, analog Prophet-5 chords, and rolling 16th-note arp bassline with nostalgic tape warmth.
-              </div>
+              <div class="player-description-box" id="playerDescription">Add a real audio file to start the AI music collection.</div>
 
               <div class="player-load-status" id="playerLoadStatus" role="status" aria-live="polite"></div>
 
@@ -217,6 +219,26 @@
         collectionGrid: container.querySelector('#musicCollectionGrid'),
         categoryChips: container.querySelectorAll('.music-category-chip')
       };
+    }
+
+    renderEmptyState() {
+      this.currentTrackIndex = -1;
+      this.syncPlayState(false);
+
+      if (this.dom.genrePill) this.dom.genrePill.textContent = 'AI Music';
+      if (this.dom.title) this.dom.title.textContent = 'No track selected';
+      if (this.dom.artist) this.dom.artist.textContent = 'Vicky Raj • AI Music';
+      if (this.dom.description) this.dom.description.textContent = 'Add a real audio file to start the AI music collection.';
+      if (this.dom.loadStatus) {
+        this.dom.loadStatus.textContent = 'No playable tracks';
+        this.dom.loadStatus.className = 'player-load-status is-coming-soon';
+      }
+      if (this.dom.totalDuration) this.dom.totalDuration.textContent = '--:--';
+      if (this.dom.currentTime) this.dom.currentTime.textContent = '0:00';
+      if (this.dom.btnPlayPause) this.dom.btnPlayPause.disabled = true;
+      if (this.dom.btnPrev) this.dom.btnPrev.disabled = true;
+      if (this.dom.btnNext) this.dom.btnNext.disabled = true;
+      this.updateProgressBar(0);
     }
 
     attachEvents() {
@@ -371,8 +393,10 @@
       this.dom.currentTime.textContent = '0:00';
 
       // Update Vinyl Label Artwork
-      this.dom.vinylLabelArt.src = track.cover;
-      this.dom.vinylLabelArt.alt = `${track.title} Cover Art`;
+      if (this.dom.vinylLabelArt instanceof HTMLImageElement) {
+        this.dom.vinylLabelArt.src = track.cover;
+        this.dom.vinylLabelArt.alt = `${track.title} Cover Art`;
+      }
 
       // Reset progress
       this.updateProgressBar(0);
