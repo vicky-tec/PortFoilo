@@ -957,6 +957,10 @@
   color: #c4b5fd;
 }
 
+#genai-studio .player-load-status.is-external {
+  color: #67d4ff;
+}
+
 #genai-studio .player-load-status.is-error {
   color: #fda4af;
 }

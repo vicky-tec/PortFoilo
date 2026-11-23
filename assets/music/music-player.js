@@ -403,9 +403,11 @@
 
       // Only real audio sources are playable.
       if (!track.audio) {
-        this.dom.loadStatus.textContent = 'Audio coming soon';
-        this.dom.loadStatus.className = 'player-load-status is-coming-soon';
-        this.dom.btnPlayPause.disabled = true;
+        this.dom.loadStatus.textContent = track.externalUrl ? 'Open on FlowMusic' : 'Audio coming soon';
+        this.dom.loadStatus.className = track.externalUrl
+          ? 'player-load-status is-external'
+          : 'player-load-status is-coming-soon';
+        this.dom.btnPlayPause.disabled = false;
         this.syncPlayState(false);
       } else {
         this.dom.loadStatus.textContent = 'Ready';
@@ -426,7 +428,22 @@
 
     play() {
       const track = this.tracks[this.currentTrackIndex];
-      if (!track || !track.audio) {
+      if (!track) {
+        this.dom.loadStatus.textContent = 'No playable tracks';
+        this.dom.loadStatus.className = 'player-load-status is-coming-soon';
+        this.syncPlayState(false);
+        return;
+      }
+
+      if (!track.audio && track.externalUrl) {
+        this.dom.loadStatus.textContent = 'Open on FlowMusic';
+        this.dom.loadStatus.className = 'player-load-status is-external';
+        this.syncPlayState(false);
+        window.open(track.externalUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      if (!track.audio) {
         this.dom.loadStatus.textContent = 'Audio coming soon';
         this.dom.loadStatus.className = 'player-load-status is-coming-soon';
         this.syncPlayState(false);
@@ -634,6 +651,8 @@
                   <span class="mini-bar"></span>
                   Playing
                 </span>
+              ` : !track.audio && track.externalUrl ? `
+                <span class="coming-soon-pill">Listen on FlowMusic</span>
               ` : !track.audio ? `
                 <span class="coming-soon-pill">Coming soon</span>
               ` : `

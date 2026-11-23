@@ -1,97 +1,98 @@
 /**
- * Vicky's AI Music Studio — Master Music Data
- * Centralized track data for GenAI Studio interactive vinyl player.
- * Easily add new tracks by appending to this collection array.
+ * Vicky's AI Music Studio - verified FlowMusic playlist collection.
+ * These entries link to public FlowMusic song pages until local MP3 files are supplied.
  */
 
 window.VICKY_MUSIC_COLLECTION = [
   {
-    id: "track-02",
-    title: "Latent Dreams of Mithila",
-    artist: "Vicky Raj",
-    genre: "Bhojpuri & Regional Music",
-    category: "regional",
-    year: "2026",
-    description: "Traditional folk melodies of Bihar fused with ambient electronic textures, acoustic mandolin, and subtle electronic dholak beats.",
-    cover: "assets/music/covers/mithila-dreams.svg",
-    audio: null,
-    accentColor: "#a855f7"
-  },
-  {
-    id: "track-03",
-    title: "Shiva Tandava (Neural Resonance)",
-    artist: "Vicky Raj",
-    genre: "Chhath Puja Specials",
-    category: "chhath",
-    year: "2026",
-    description: "Cosmic damru rhythms combined with Sanskrit stotram harmonics, powerful cinematic brass swells, and deep sub-bass frequencies.",
-    cover: "assets/music/covers/shiva-tandava.svg",
-    audio: null,
-    accentColor: "#a855f7"
-  },
-  {
-    id: "track-04",
-    title: "Titan's Descent (Orbital Entry)",
+    id: "the-ignition",
+    title: "The Ignition - Vicky (Take 2)",
     artist: "Vicky Raj",
     genre: "Cinematic Background Scores",
     category: "cinematic",
     year: "2026",
-    description: "An orchestral hybrid score capturing deep space deceleration with colossal Taiko hits, tension strings, and surging synth brass.",
+    description: "Massive South Indian hero entry score with Chenda drums, Thavil rhythms, Nadaswaram, 808 bass, and cinematic brass.",
     cover: "assets/music/covers/titans-descent.svg",
     audio: null,
-    accentColor: "#3b82f6"
+    externalUrl: "https://www.flowmusic.app/song/28b26ac0-a538-4ee1-bd29-cf772bd6d633",
+    accentColor: "#a855f7"
   },
   {
-    id: "track-05",
-    title: "Neural Solitude (Late Night Code)",
+    id: "journey-of-discovery",
+    title: "Journey of Discovery",
     artist: "Vicky Raj",
-    genre: "AI Original",
+    genre: "AI Originals",
     category: "ai-original",
     year: "2026",
-    description: "Smooth Rhodes electric piano chords layered over gentle vinyl dust crackle, soft rainy ambience, and warm lo-fi tape saturation.",
+    description: "Ambient electronic soundtrack with reflective piano, Indian bansuri texture, cinematic bass, and evolving synth pads.",
     cover: "assets/music/covers/neural-solitude.svg",
     audio: null,
+    externalUrl: "https://www.flowmusic.app/song/b9b0dbee-36c2-4097-98c5-cc9eec625d6f",
     accentColor: "#1bc4f8"
   },
   {
-    id: "track-06",
-    title: "Ganga Ghat Sunset Echoes",
+    id: "chhath-take-2",
+    title: "अँगना में अइहऽ छठी मइया (Take 2)",
     artist: "Vicky Raj",
-    genre: "Bhojpuri & Regional Music",
-    category: "regional",
+    genre: "Chhath Puja Specials",
+    category: "chhath",
     year: "2026",
-    description: "Sunset evening prayers at the river bank translated into an ethereal melody with ambient sarod strums, temple bells, and soft synth pads.",
-    cover: "assets/music/covers/ganga-ghat.svg",
+    description: "An emotional devotional Chhath song with soft female vocals, folk chorus, flute, temple atmosphere, and family storytelling.",
+    cover: "assets/music/covers/shiva-tandava.svg",
     audio: null,
+    externalUrl: "https://www.flowmusic.app/song/365085b7-56b0-4c90-999e-239224d6e76f",
     accentColor: "#a855f7"
   },
   {
-    id: "track-07",
-    title: "Aarti of the Silicon Dawn",
+    id: "chhath-folk-soul",
+    title: "अँगना में अइहऽ छठी मइया (Folk Soul 1)",
     artist: "Vicky Raj",
-    genre: "Holi & Festival Music",
-    category: "festival",
+    genre: "Chhath Puja Specials",
+    category: "chhath",
     year: "2026",
-    description: "A meditative morning invocation blending acoustic sitar glissandos, rich tanpura drones, and algorithmic chord progressions.",
+    description: "A folk-soul rendition of the Chhath devotional song with intimate vocals and a warm regional atmosphere.",
     cover: "assets/music/covers/silicon-aarti.svg",
     audio: null,
-    accentColor: "#3b82f6"
+    externalUrl: "https://www.flowmusic.app/song/3d7c4392-5f93-48ae-8c4a-29c387160555",
+    accentColor: "#a855f7"
   },
   {
-    id: "track-08",
-    title: "Quantum Entanglement in D Minor",
+    id: "aura-king",
+    title: "AURA KING — मस्कुलिन भौकाल (Take 2)",
     artist: "Vicky Raj",
-    genre: "AI Original",
+    genre: "AI Originals",
     category: "ai-original",
     year: "2026",
-    description: "A generative audio experiment exploring microtonal phase cancellation, granular vocal synthesis, and unpredictable Euclidean rhythms.",
+    description: "Swagger-focused Hindi AI track with heavy 808s, Tasha rolls, cinematic brass, and confident desi energy.",
     cover: "assets/music/covers/quantum-entanglement.svg",
     audio: null,
+    externalUrl: "https://www.flowmusic.app/song/153a8f7d-81d6-4dca-8d1b-82b5732b9dce",
+    accentColor: "#a855f7"
+  },
+  {
+    id: "curiosity-and-code",
+    title: "Curiosity & Code",
+    artist: "Vicky Raj",
+    genre: "AI Originals",
+    category: "ai-original",
+    year: "2026",
+    description: "Cinematic electronic ambient instrumental with atmospheric piano, bansuri textures, deep synth bass, and subtle percussion.",
+    cover: "assets/music/covers/neural-solitude.svg",
+    audio: null,
+    externalUrl: "https://www.flowmusic.app/song/5c0966a6-c433-4817-8ac5-eec6cd25e910",
+    accentColor: "#1bc4f8"
+  },
+  {
+    id: "alpha-aura",
+    title: "ALPHA AURA (Take 1)",
+    artist: "Vicky Raj",
+    genre: "AI Originals",
+    category: "ai-original",
+    year: "2026",
+    description: "High-energy aura anthem with swagger vocals, heavy 808 sub-bass, brass, Tasha drums, and a cinematic final drop.",
+    cover: "assets/music/covers/quantum-entanglement.svg",
+    audio: null,
+    externalUrl: "https://www.flowmusic.app/song/de659832-5648-423f-8720-54730e562447",
     accentColor: "#a855f7"
   }
 ];
-
-// Helper export for ES modules if imported via bundling
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { musicCollection: window.VICKY_MUSIC_COLLECTION };
-}
