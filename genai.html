@@ -1215,7 +1215,7 @@
 
           <div class="video-card-body">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <div style="display:flex; flex-wrap:gap:4px;">
+              <div style="display:flex; flex-wrap:wrap; gap:4px;">
                 <span class="skill-tag">Google Veo</span>
                 <span class="skill-tag purple">AI Cinematography</span>
                 <span class="skill-tag gold">Hindi Narration</span>
@@ -1380,47 +1380,6 @@
 
   </main>
 
-  <!-- ==============================================
-       LIGHTBOX MODAL (Full Screen Image + Exact Prompts)
-       ============================================== -->
-  <div id="image-lightbox" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Image prompt inspector" onclick="closeImageLightbox()">
-    <div class="lightbox-inner" onclick="event.stopPropagation()">
-      <button class="lightbox-close-btn" onclick="closeImageLightbox()" aria-label="Close modal">
-        <i class="fas fa-times"></i>
-      </button>
-
-      <!-- Left: Visual Preview Container -->
-      <div class="lightbox-preview-wrap" id="lb-preview-slot">
-        <!-- Injected via openImageLightbox -->
-      </div>
-
-      <!-- Right: Prompt Engineering Details -->
-      <div class="lightbox-details">
-        <h3 class="lightbox-title" id="lb-title">Artwork Title</h3>
-        <span class="lightbox-model-badge" id="lb-model">Model Specs</span>
-
-        <!-- Generation Parameters Strip -->
-        <div class="lightbox-section-label"><i class="fas fa-sliders"></i> Generation Parameters</div>
-        <div class="lightbox-params-grid">
-          <div class="param-item" id="lb-params">Params</div>
-        </div>
-
-        <!-- Positive Prompt -->
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <div class="lightbox-section-label" style="margin-bottom:0;"><i class="fas fa-terminal"></i> Positive Prompt</div>
-          <button class="btn-outline" style="padding:4px 12px; font-size:0.75rem;" id="lb-copy-pos-btn">
-            <i class="fas fa-copy"></i> Copy Prompt
-          </button>
-        </div>
-        <div class="lightbox-prompt-box" id="lb-prompt">Prompt text...</div>
-
-        <!-- Negative Constraints -->
-        <div class="lightbox-section-label"><i class="fas fa-ban"></i> Negative Constraints</div>
-        <div class="lightbox-prompt-box" style="color:#94a3b8; font-size:0.75rem;" id="lb-neg-prompt">Negative constraints...</div>
-      </div>
-    </div>
-  </div>
-
   <!-- TOAST NOTIFICATION -->
   <div id="copy-toast" class="copy-toast" role="status" aria-live="polite">
     <i class="fas fa-check-circle" style="color:var(--color-accent-cyan);"></i>
@@ -1502,58 +1461,6 @@
       setTimeout(() => {
         toast.classList.remove('show');
       }, 2500);
-    }
-
-    // 5. Lightbox Modal Logic
-    let currentPositivePrompt = '';
-
-    function openImageLightbox(title, model, svgContainerId, positivePrompt, negativePrompt, params) {
-      document.getElementById('lb-title').textContent = title;
-      document.getElementById('lb-model').textContent = model;
-      document.getElementById('lb-params').innerHTML = params.split('•').map(p => `<strong>${p.trim()}</strong>`).join(' &bull; ');
-      document.getElementById('lb-prompt').textContent = positivePrompt;
-      document.getElementById('lb-neg-prompt').textContent = negativePrompt || 'None specified';
-      currentPositivePrompt = positivePrompt;
-
-      // Copy source visual into preview slot
-      const sourceContainer = document.getElementById(svgContainerId);
-      const previewSlot = document.getElementById('lb-preview-slot');
-      previewSlot.innerHTML = '';
-      if (sourceContainer) {
-        const clone = sourceContainer.querySelector('svg, img').cloneNode(true);
-        previewSlot.appendChild(clone);
-      }
-
-      // Wire up modal copy button
-      const copyBtn = document.getElementById('lb-copy-pos-btn');
-      copyBtn.onclick = function() {
-        copyToClipboard(currentPositivePrompt, copyBtn);
-      };
-
-      document.getElementById('image-lightbox').classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeImageLightbox() {
-      document.getElementById('image-lightbox').classList.remove('open');
-      document.body.style.overflow = '';
-    }
-
-    // Close on Escape key
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeImageLightbox();
-    });
-
-    // 6. Video Preview Modal Trigger (Directly opens full prompt info)
-    function openVideoModal(title, model, prompt) {
-      openImageLightbox(
-        title,
-        model,
-        'art-svg-1',
-        prompt,
-        'low framerate, jerky motion, artifacts, morphed faces, jitter',
-        'Model: ' + model + ' • Aspect: 16:9 • Framerate: 24-60 FPS'
-      );
     }
 
     // 7. Scroll Reveal Observer with Fallback
