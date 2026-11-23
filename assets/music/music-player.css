@@ -15,7 +15,7 @@
   max-width: 620px;
   margin-left: auto;
   padding: 20px;
-  border: 1px solid rgba(27, 196, 248, 0.18);
+  border: 1px solid rgba(27, 196, 248, 0.28);
   border-radius: 22px;
   overflow: hidden;
   background:
@@ -33,7 +33,7 @@
   justify-self: center;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(27, 196, 248, 0.14);
   border-radius: 50%;
   background: radial-gradient(circle, #202534 0%, #0d111b 68%, #070912 100%);
   box-shadow:
@@ -48,7 +48,9 @@
   height: 82%;
   border-radius: 50%;
   cursor: pointer;
-  background: repeating-radial-gradient(circle at center, #111218 0 3px, #1b1d26 4px, #090a0e 6px);
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 21%, rgba(27, 196, 248, 0.08) 21.5%, transparent 22.5%),
+    repeating-radial-gradient(circle at center, #111218 0 3px, #202430 4px, #090a0e 6px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
   will-change: transform;
 }
@@ -85,7 +87,7 @@
   height: 52%;
   border-radius: 50%;
   overflow: hidden;
-  border: 3px solid rgba(255, 255, 255, 0.16);
+  border: 4px solid rgba(255, 255, 255, 0.18);
   box-shadow:
     0 0 0 2px color-mix(in srgb, var(--cover-accent, #1bc4f8) 65%, transparent),
     0 0 20px color-mix(in srgb, var(--cover-accent, #1bc4f8) 35%, transparent),
@@ -117,7 +119,7 @@
   z-index: 2;
   color: #fff;
   font-family: "Outfit", "Segoe UI", sans-serif;
-  font-size: clamp(7px, 0.55vw, 10px);
+  font-size: clamp(8px, 0.65vw, 11px);
   line-height: 1.12;
   font-weight: 800;
   text-align: center;
@@ -253,6 +255,13 @@
   cursor: pointer;
 }
 
+.simple-seek {
+  height: 6px;
+  background:
+    linear-gradient(90deg, var(--music-cyan), var(--music-purple));
+  box-shadow: 0 0 10px rgba(27, 196, 248, 0.12);
+}
+
 .simple-seek::-webkit-slider-thumb,
 .simple-volume::-webkit-slider-thumb {
   appearance: none;
@@ -309,7 +318,10 @@
   border-radius: 50%;
   color: #071018;
   background: linear-gradient(135deg, #67d4ff 0%, #7c5cff 55%, #a855f7 100%);
-  box-shadow: 0 8px 20px rgba(27, 196, 248, 0.22), 0 0 18px rgba(168, 85, 247, 0.16);
+  box-shadow:
+    0 8px 24px rgba(27, 196, 248, 0.28),
+    0 0 22px rgba(168, 85, 247, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .simple-volume-btn {
