@@ -22,7 +22,11 @@
           <div class="simple-vinyl-deck">
             <div class="simple-vinyl-record" id="simpleVinyl" title="Play or pause">
               <div class="simple-vinyl-grooves"></div>
-              <img class="simple-vinyl-cover" id="simpleCover" alt="" />
+              <div class="simple-vinyl-cover" id="simpleCoverWrap">
+                <img class="simple-vinyl-cover-image" id="simpleCover" alt="" />
+                <div class="simple-vinyl-cover-shade"></div>
+                <div class="simple-vinyl-cover-title" id="simpleCoverTitle"></div>
+              </div>
               <span class="simple-vinyl-hole"></span>
             </div>
             <div class="simple-tonearm" id="simpleTonearm" aria-hidden="true">
@@ -75,6 +79,8 @@
         vinyl: mount.querySelector('#simpleVinyl'),
         tonearm: mount.querySelector('#simpleTonearm'),
         cover: mount.querySelector('#simpleCover'),
+        coverWrap: mount.querySelector('#simpleCoverWrap'),
+        coverTitle: mount.querySelector('#simpleCoverTitle'),
         title: mount.querySelector('#simpleTitle'),
         artist: mount.querySelector('#simpleArtist'),
         select: mount.querySelector('#simpleTrackSelect'),
@@ -147,6 +153,14 @@
       this.dom.artist.textContent = track.artist;
       this.dom.cover.src = track.cover;
       this.dom.cover.alt = `${track.title} cover`;
+      this.dom.cover.onerror = () => {
+        this.dom.cover.removeAttribute('src');
+        this.dom.coverWrap.style.background =
+          `radial-gradient(circle at 30% 20%, ${track.accentColor || '#1bc4f8'}55, transparent 32%),` +
+          `linear-gradient(135deg, #172033, #090b12)`;
+      };
+      this.dom.coverTitle.textContent = track.title;
+      this.dom.coverWrap.style.setProperty('--cover-accent', track.accentColor || '#1bc4f8');
       this.dom.select.value = String(this.index);
       this.dom.seek.value = '0';
       this.dom.current.textContent = '0:00';
