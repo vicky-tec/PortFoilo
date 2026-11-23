@@ -75,7 +75,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
   </noscript>
 
-  <!-- Tailwind CDN (required for utility classes) -->
+    <link rel="stylesheet" href="assets/music/music-player.css" />
+
+    <!-- Tailwind CDN (required for utility classes) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -3463,39 +3465,17 @@
                   class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-accent to-purple-500 text-black font-semibold text-sm hover:brightness-110 shadow-lg shadow-accent/20 transition-all transform hover:-translate-y-0.5">
                   Explore GenAI Studio &rarr;
                 </a>
-                <a href="https://www.flowmusic.app/playlist/ac5a7288-b99e-40a8-9d00-2914d56b8f50" target="_blank"
-                  rel="noopener noreferrer"
+                <button type="button" id="open-ai-music-player"
                   class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-purple-500/40 bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 hover:text-white text-sm font-medium transition-all">
                   <i class="fas fa-music text-xs text-purple-400"></i> AI Music Playlist <i
-                    class="fas fa-external-link-alt text-[10px] opacity-70 ml-1"></i>
-                </a>
+                    class="fas fa-arrow-down text-[10px] opacity-70 ml-1"></i>
+                </button>
               </div>
             </figcaption>
 
-            <!-- Visual Feature Preview Grid -->
-            <div class="grid grid-cols-1 gap-4">
-              <div
-                class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-accent/40 transition-all flex flex-col gap-3 group">
-                <div
-                  class="w-10 h-10 rounded-xl bg-accent/15 text-accent flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
-                  <i class="fas fa-film"></i>
-                </div>
-                <h4 class="text-white font-semibold text-sm">AI Video Production</h4>
-                <p class="text-gray-400 text-xs leading-relaxed">Prompt-to-video motion direction, camera pacing &amp;
-                  narrative cinematography with Google Veo.</p>
-              </div>
-
-              <div
-                class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-purple-400/40 transition-all flex flex-col gap-3 group">
-                <div
-                  class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
-                  <i class="fas fa-headphones"></i>
-                </div>
-                <h4 class="text-white font-semibold text-sm">Synthetic Soundtracks</h4>
-                <p class="text-gray-400 text-xs leading-relaxed">Curated FlowMusic generative playlist &amp; sonic
-                  prompt design.</p>
-              </div>
-            </div>
+            <!-- Interactive vinyl player -->
+            <div id="ai-music-studio-mount" class="min-w-0 w-full" tabindex="-1"
+              aria-label="Vicky AI Music Studio"></div>
           </div>
         </figure>
       </div>
@@ -5115,7 +5095,26 @@
     })();
   </script>
   <!-- React Bits: Galaxy & GradientASCII Interactive WebGL Component Scripts -->
+  <script src="assets/music/music-data.js" defer></script>
+  <script src="assets/music/music-player.js" defer></script>
   <script src="galaxy.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const playlistButton = document.getElementById('open-ai-music-player');
+      const musicPlayer = document.getElementById('ai-music-studio-mount');
+      if (!playlistButton || !musicPlayer) return;
+
+      playlistButton.addEventListener('click', function () {
+        musicPlayer.scrollIntoView({
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+          block: 'center'
+        });
+        window.setTimeout(function () {
+          musicPlayer.focus({ preventScroll: true });
+        }, 350);
+      });
+    });
+  </script>
   <script>
     (function () {
       const skillsBg = document.getElementById('skills-ascii-bg');

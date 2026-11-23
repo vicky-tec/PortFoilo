@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <radialGradient id="mdBg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#2a1405" />
+      <stop offset="60%" stop-color="#140801" />
+      <stop offset="100%" stop-color="#050200" />
+    </radialGradient>
+    <linearGradient id="mdGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="50%" stop-color="#ea580c" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#mdBg)" />
+
+  <!-- Madhubani / Mithila Inspired Geometric Borders -->
+  <rect x="40" y="40" width="720" height="720" fill="none" stroke="url(#mdGold)" stroke-width="4" rx="16" />
+  <rect x="55" y="55" width="690" height="690" fill="none" stroke="rgba(245, 158, 11, 0.4)" stroke-width="1.5" stroke-dasharray="8 6" />
+
+  <!-- Concentric Folk Mandalas -->
+  <circle cx="400" cy="380" r="220" fill="none" stroke="rgba(234, 88, 12, 0.25)" stroke-width="2" />
+  <circle cx="400" cy="380" r="180" fill="none" stroke="url(#mdGold)" stroke-width="2" stroke-dasharray="4 6" />
+  <circle cx="400" cy="380" r="140" fill="rgba(234, 88, 12, 0.08)" stroke="url(#mdGold)" stroke-width="3" />
+  
+  <!-- Stylized Lotus / Sun Petals -->
+  <g fill="none" stroke="url(#mdGold)" stroke-width="2.5" opacity="0.85">
+    <path d="M400,240 C430,310 430,310 400,380 C370,310 370,310 400,240 Z" fill="rgba(245,158,11,0.15)" />
+    <path d="M400,520 C430,450 430,450 400,380 C370,450 370,450 400,520 Z" fill="rgba(245,158,11,0.15)" />
+    <path d="M260,380 C330,410 330,410 400,380 C330,350 330,350 260,380 Z" fill="rgba(245,158,11,0.15)" />
+    <path d="M540,380 C470,410 470,410 400,380 C470,350 470,350 540,380 Z" fill="rgba(245,158,11,0.15)" />
+    
+    <path d="M300,280 C370,330 370,330 400,380 C350,310 350,310 300,280 Z" fill="rgba(234,88,12,0.1)" />
+    <path d="M500,480 C430,430 430,430 400,380 C450,450 450,450 500,480 Z" fill="rgba(234,88,12,0.1)" />
+    <path d="M300,480 C350,410 350,410 400,380 C370,450 370,450 300,480 Z" fill="rgba(234,88,12,0.1)" />
+    <path d="M500,280 C450,350 450,350 400,380 C430,310 430,310 500,280 Z" fill="rgba(234,88,12,0.1)" />
+  </g>
+
+  <!-- Center Eye / Lotus Bud -->
+  <circle cx="400" cy="380" r="45" fill="url(#mdGold)" />
+  <circle cx="400" cy="380" r="20" fill="#140801" />
+
+  <!-- Typography -->
+  <text x="400" y="115" text-anchor="middle" fill="#fbbf24" font-family="'Space Grotesk', monospace" font-size="18" letter-spacing="6">BHOJPURI &amp; REGIONAL FUSION</text>
+  <text x="400" y="680" text-anchor="middle" fill="#ffffff" font-family="'Outfit', sans-serif" font-size="34" font-weight="800" letter-spacing="2">LATENT DREAMS OF MITHILA</text>
+  <text x="400" y="720" text-anchor="middle" fill="#d97706" font-family="'Space Grotesk', sans-serif" font-size="16" letter-spacing="4">VICKY RAJ &bull; FOLK ELECTRONICA</text>
+</svg>
+

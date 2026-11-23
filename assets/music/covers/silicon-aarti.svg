@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <radialGradient id="saBg" cx="50%" cy="50%" r="75%">
+      <stop offset="0%" stop-color="#2b1a03" />
+      <stop offset="60%" stop-color="#120901" />
+      <stop offset="100%" stop-color="#040200" />
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#saBg)" />
+
+  <!-- Sacred Geometry / Yantra & Circuit Traces -->
+  <circle cx="400" cy="380" r="200" fill="none" stroke="#f59e0b" stroke-width="2" />
+  <circle cx="400" cy="380" r="150" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6 6" />
+
+  <!-- Interlocking Triangles -->
+  <polygon points="400,220 540,460 260,460" fill="rgba(245, 158, 11, 0.08)" stroke="#f59e0b" stroke-width="3" />
+  <polygon points="400,540 540,300 260,300" fill="rgba(245, 158, 11, 0.08)" stroke="#f59e0b" stroke-width="3" />
+
+  <!-- Circuit nodes around Yantra -->
+  <circle cx="400" cy="380" r="28" fill="#f59e0b" />
+  <circle cx="400" cy="380" r="14" fill="#120901" />
+
+  <line x1="260" y1="300" x2="160" y2="300" stroke="#f59e0b" stroke-width="2" />
+  <circle cx="160" cy="300" r="6" fill="#f59e0b" />
+  <line x1="540" y1="300" x2="640" y2="300" stroke="#f59e0b" stroke-width="2" />
+  <circle cx="640" cy="300" r="6" fill="#f59e0b" />
+  <line x1="260" y1="460" x2="160" y2="460" stroke="#f59e0b" stroke-width="2" />
+  <circle cx="160" cy="460" r="6" fill="#f59e0b" />
+  <line x1="540" y1="460" x2="640" y2="460" stroke="#f59e0b" stroke-width="2" />
+  <circle cx="640" cy="460" r="6" fill="#f59e0b" />
+
+  <!-- Typography -->
+  <text x="400" y="115" text-anchor="middle" fill="#f59e0b" font-family="'Space Grotesk', monospace" font-size="18" letter-spacing="8">MEDITATIVE SANSKRIT ELECTRONICA</text>
+  <text x="400" y="680" text-anchor="middle" fill="#ffffff" font-family="'Outfit', sans-serif" font-size="34" font-weight="800" letter-spacing="2">AARTI OF THE SILICON DAWN</text>
+  <text x="400" y="720" text-anchor="middle" fill="#d97706" font-family="'Space Grotesk', sans-serif" font-size="16" letter-spacing="4">VICKY RAJ &bull; SITAR &amp; TANPURA MEEND</text>
+  <rect x="35" y="35" width="730" height="730" fill="none" stroke="rgba(245, 158, 11, 0.25)" stroke-width="2" rx="16" />
+</svg>
+

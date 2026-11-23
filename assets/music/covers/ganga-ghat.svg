@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <radialGradient id="ggBg" cx="50%" cy="40%" r="75%">
+      <stop offset="0%" stop-color="#261004" />
+      <stop offset="50%" stop-color="#120601" />
+      <stop offset="100%" stop-color="#030100" />
+    </radialGradient>
+    <linearGradient id="ggSun" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff7a00" />
+      <stop offset="100%" stop-color="#b43403" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#ggBg)" />
+
+  <!-- Sunset on the River -->
+  <circle cx="400" cy="340" r="120" fill="url(#ggSun)" opacity="0.9" />
+
+  <!-- River Water Ripples -->
+  <g stroke="#f97316" stroke-width="2" opacity="0.65" stroke-linecap="round">
+    <line x1="300" y1="460" x2="500" y2="460" />
+    <line x1="240" y1="480" x2="560" y2="480" />
+    <line x1="200" y1="500" x2="600" y2="500" />
+    <line x1="160" y1="520" x2="640" y2="520" />
+    <line x1="120" y1="540" x2="680" y2="540" />
+    <line x1="80"  y1="565" x2="720" y2="565" stroke-width="3" />
+    <line x1="140" y1="590" x2="660" y2="590" />
+  </g>
+
+  <!-- Temple & Boat Silhouette -->
+  <!-- Floating Diya / Oil Lamp -->
+  <path d="M380,440 Q400,455 420,440 Z" fill="#ff7a00" />
+  <circle cx="400" cy="432" r="5" fill="#fef08a" />
+  
+  <!-- Temple spire silhouette on Ghat -->
+  <polygon points="580,440 600,320 620,440" fill="#080300" stroke="#ff7a00" stroke-width="1.5" />
+  <polygon points="630,440 645,360 660,440" fill="#080300" stroke="#ff7a00" stroke-width="1.5" />
+
+  <!-- Typography -->
+  <text x="400" y="115" text-anchor="middle" fill="#ea580c" font-family="'Space Grotesk', monospace" font-size="18" letter-spacing="8">PURVANCHAL ACOUSTICS</text>
+  <text x="400" y="680" text-anchor="middle" fill="#ffffff" font-family="'Outfit', sans-serif" font-size="34" font-weight="800" letter-spacing="2">GANGA GHAT SUNSET ECHOES</text>
+  <text x="400" y="720" text-anchor="middle" fill="#a8a29e" font-family="'Space Grotesk', sans-serif" font-size="16" letter-spacing="4">VICKY RAJ &bull; SAROD &amp; TEMPLE BELLS</text>
+  <rect x="35" y="35" width="730" height="730" fill="none" stroke="rgba(255, 122, 0, 0.25)" stroke-width="2" rx="16" />
+</svg>
+

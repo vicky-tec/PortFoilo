@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <radialGradient id="tdBg" cx="50%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#1c1208" />
+      <stop offset="50%" stop-color="#0d0803" />
+      <stop offset="100%" stop-color="#000000" />
+    </radialGradient>
+    <linearGradient id="tdWarm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f97316" />
+      <stop offset="100%" stop-color="#7c2d12" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#tdBg)" />
+
+  <!-- Celestial Planet Horizon -->
+  <circle cx="400" cy="650" r="420" fill="#080401" stroke="rgba(249, 115, 22, 0.4)" stroke-width="3" />
+  <circle cx="400" cy="650" r="425" fill="none" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1" />
+
+  <!-- Descending Ship / Asteroid / Vector Trail -->
+  <line x1="120" y1="120" x2="380" y2="400" stroke="#f97316" stroke-width="4" stroke-linecap="round" />
+  <line x1="150" y1="110" x2="400" y2="380" stroke="#ffedd5" stroke-width="2" stroke-linecap="round" />
+  <line x1="200" y1="100" x2="420" y2="360" stroke="rgba(249, 115, 22, 0.3)" stroke-width="6" />
+
+  <!-- Thrust Core -->
+  <circle cx="400" cy="400" r="16" fill="#ffffff" />
+  <circle cx="400" cy="400" r="32" fill="rgba(249, 115, 22, 0.4)" />
+  <circle cx="400" cy="400" r="64" fill="rgba(249, 115, 22, 0.15)" />
+
+  <!-- Atmospheric Entry Shockwaves -->
+  <path d="M280,360 C340,300 460,300 520,360" fill="none" stroke="#f97316" stroke-width="3" />
+  <path d="M240,390 C330,310 470,310 560,390" fill="none" stroke="rgba(249, 115, 22, 0.5)" stroke-width="2" />
+  <path d="M200,430 C320,330 480,330 600,430" fill="none" stroke="rgba(249, 115, 22, 0.2)" stroke-width="1.5" />
+
+  <!-- Typography -->
+  <text x="400" y="110" text-anchor="middle" fill="#ea580c" font-family="'Space Grotesk', monospace" font-size="18" letter-spacing="8">CINEMATIC HYBRID SCORE</text>
+  <text x="400" y="680" text-anchor="middle" fill="#ffffff" font-family="'Outfit', sans-serif" font-size="34" font-weight="800" letter-spacing="2">TITAN'S DESCENT</text>
+  <text x="400" y="720" text-anchor="middle" fill="#a8a29e" font-family="'Space Grotesk', sans-serif" font-size="16" letter-spacing="4">VICKY RAJ &bull; ORCHESTRAL SYNTH</text>
+
+  <!-- Frame -->
+  <rect x="35" y="35" width="730" height="730" fill="none" stroke="rgba(249, 115, 22, 0.25)" stroke-width="2" rx="16" />
+</svg>
+

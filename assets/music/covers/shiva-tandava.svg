@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <radialGradient id="stBg" cx="50%" cy="50%" r="75%">
+      <stop offset="0%" stop-color="#2c0c00" />
+      <stop offset="60%" stop-color="#120400" />
+      <stop offset="100%" stop-color="#050100" />
+    </radialGradient>
+    <linearGradient id="stFire" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#ff3700" />
+      <stop offset="50%" stop-color="#ff7300" />
+      <stop offset="100%" stop-color="#ffb700" />
+    </linearGradient>
+    <filter id="stGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="20" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#stBg)" />
+
+  <!-- Cosmic Damru & Trishul Symbolism -->
+  <!-- Outer Trishul Prongs -->
+  <path d="M400,200 L400,480" stroke="url(#stFire)" stroke-width="12" stroke-linecap="round" filter="url(#stGlow)" />
+  <path d="M330,240 C330,340 370,390 400,410 C430,390 470,340 470,240" fill="none" stroke="url(#stFire)" stroke-width="10" stroke-linecap="round" filter="url(#stGlow)" />
+  <!-- Crescent Moon -->
+  <path d="M345,340 A60,60 0 1,0 425,270 A45,45 0 1,1 345,340 Z" fill="#ffb700" opacity="0.9" filter="url(#stGlow)" />
+
+  <!-- Damru Silhouette in Center -->
+  <polygon points="360,450 440,450 370,530 430,530" fill="none" stroke="#ff7300" stroke-width="6" />
+  <circle cx="400" cy="490" r="10" fill="#ffffff" />
+  
+  <!-- Radiating Energy Waves -->
+  <circle cx="400" cy="380" r="180" fill="none" stroke="rgba(255, 115, 0, 0.25)" stroke-width="2" />
+  <circle cx="400" cy="380" r="240" fill="none" stroke="rgba(255, 55, 0, 0.15)" stroke-width="3" stroke-dasharray="12 8" />
+  <circle cx="400" cy="380" r="300" fill="none" stroke="rgba(255, 183, 0, 0.1)" stroke-width="1.5" />
+
+  <!-- Typography -->
+  <text x="400" y="110" text-anchor="middle" fill="#ff7300" font-family="'Space Grotesk', monospace" font-size="18" letter-spacing="8">DEVOTIONAL CYBER-CHANT</text>
+  <text x="400" y="680" text-anchor="middle" fill="#ffffff" font-family="'Outfit', sans-serif" font-size="32" font-weight="800" letter-spacing="2">SHIVA TANDAVA (NEURAL RESONANCE)</text>
+  <text x="400" y="720" text-anchor="middle" fill="#f97316" font-family="'Space Grotesk', sans-serif" font-size="16" letter-spacing="4">VICKY RAJ &bull; VEDIC FREQUENCIES</text>
+
+  <!-- Frame -->
+  <rect x="35" y="35" width="730" height="730" fill="none" stroke="rgba(255, 115, 0, 0.3)" stroke-width="2" rx="16" />
+</svg>
+

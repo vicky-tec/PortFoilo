@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <radialGradient id="nsBg" cx="50%" cy="50%" r="75%">
+      <stop offset="0%" stop-color="#181310" />
+      <stop offset="60%" stop-color="#0a0806" />
+      <stop offset="100%" stop-color="#020101" />
+    </radialGradient>
+    <linearGradient id="nsAmber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb923c" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#nsBg)" />
+
+  <!-- Window Frame with Rainy Night Reflections -->
+  <rect x="220" y="200" width="360" height="360" rx="12" fill="#0d0a08" stroke="rgba(251, 146, 60, 0.4)" stroke-width="2" />
+  <line x1="400" y1="200" x2="400" y2="560" stroke="rgba(251, 146, 60, 0.25)" stroke-width="2" />
+  <line x1="220" y1="380" x2="580" y2="380" stroke="rgba(251, 146, 60, 0.25)" stroke-width="2" />
+
+  <!-- Cozy warm glowing moon through rain -->
+  <circle cx="340" cy="310" r="50" fill="#fde68a" opacity="0.35" filter="blur(8px)" />
+  <circle cx="340" cy="310" r="30" fill="#fef3c7" opacity="0.7" />
+
+  <!-- Rain Droplets -->
+  <g fill="#fb923c" opacity="0.4">
+    <ellipse cx="260" cy="240" rx="2" ry="6" />
+    <ellipse cx="300" cy="320" rx="2" ry="8" />
+    <ellipse cx="380" cy="270" rx="2.5" ry="7" />
+    <ellipse cx="440" cy="230" rx="2" ry="6" />
+    <ellipse cx="500" cy="310" rx="2" ry="9" />
+    <ellipse cx="470" cy="420" rx="2.5" ry="8" />
+    <ellipse cx="360" cy="460" rx="2" ry="7" />
+    <ellipse cx="290" cy="500" rx="2.5" ry="10" />
+    <ellipse cx="530" cy="490" rx="2" ry="8" />
+  </g>
+
+  <!-- Cassette Tape Motif -->
+  <rect x="310" y="420" width="180" height="100" rx="8" fill="#1e1814" stroke="url(#nsAmber)" stroke-width="2" />
+  <circle cx="355" cy="470" r="18" fill="none" stroke="#fb923c" stroke-width="3" />
+  <circle cx="445" cy="470" r="18" fill="none" stroke="#fb923c" stroke-width="3" />
+  <rect x="375" y="460" width="50" height="20" rx="4" fill="#0d0a08" />
+
+  <!-- Typography -->
+  <text x="400" y="120" text-anchor="middle" fill="#fb923c" font-family="'Space Grotesk', monospace" font-size="18" letter-spacing="8">AMBIENT LO-FI CHILL</text>
+  <text x="400" y="680" text-anchor="middle" fill="#ffffff" font-family="'Outfit', sans-serif" font-size="34" font-weight="800" letter-spacing="2">NEURAL SOLITUDE</text>
+  <text x="400" y="720" text-anchor="middle" fill="#a8a29e" font-family="'Space Grotesk', sans-serif" font-size="16" letter-spacing="4">VICKY RAJ &bull; 85 BPM STUDY BEAT</text>
+  <rect x="35" y="35" width="730" height="730" fill="none" stroke="rgba(251, 146, 60, 0.25)" stroke-width="2" rx="16" />
+</svg>
+
