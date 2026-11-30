@@ -50,7 +50,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
   <!-- Favicon -->
-  <link rel="icon" href="profile.jpg" type="image/jpeg" />
+  <link rel="icon" href="picofme.png" />
 
   <!-- Google Fonts: non-blocking async load (no render-blocking) -->
   <link rel="preload" as="style"
@@ -68,9 +68,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
   </noscript>
 
-    <link rel="stylesheet" href="assets/music/music-player.css" />
-
-    <!-- Tailwind CDN (required for utility classes) -->
+  <!-- Tailwind CDN (required for utility classes) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -249,7 +247,9 @@
       }
 
       .animate-blob,
-      .animate-pulse {
+      .animate-pulse,
+      #vr-beat-text,
+      #vr-bars {
         animation: none !important;
       }
 
@@ -1810,10 +1810,17 @@
     .spotlight-card:hover::before {
       opacity: 1;
     }
+
+    /* === PROGRESSIVE OFF-SCREEN RENDERING === */
+    section[id]:not(#home) {
+      content-visibility: auto;
+      contain-intrinsic-size: 1px 720px;
+    }
   </style>
 
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600&family=Caveat&display=swap"
-    rel="stylesheet" />
+    rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="/src/styles.css" />
 </head>
 
 <body class="font-sans antialiased selection:bg-accent selection:text-black">
@@ -1870,9 +1877,227 @@
   </div>
 
   <!-- ===== VR. CIRCULAR LOGO ===== -->
-  <a id="vr-logo" href="#home" aria-label="VR - Go to home">
+  <!-- Hidden audio for VR logo tap sound -->
+  <audio id="vr-sound" src="no-batidao-zxkai.mp3" preload="none" aria-hidden="true"></audio>
+
+  <!-- Music beat overlay (pointer-events:none so page stays scrollable) -->
+  <div id="vr-overlay" aria-hidden="true" style="
+    position: fixed; inset: 0; z-index: 99999;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: radial-gradient(ellipse at center,
+      rgba(27,196,248,0.10) 0%,
+      rgba(168,85,247,0.08) 50%,
+      rgba(0,0,0,0.55) 100%);
+    backdrop-filter: blur(2px);
+  ">
+    <!-- Canvas for rings + particles -->
+    <canvas id="vr-canvas" style="position:absolute;inset:0;width:100%;height:100%;"></canvas>
+
+    <!-- VR text pulse -->
+    <div id="vr-beat-text" style="
+      position: relative; z-index: 2;
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(3rem, 12vw, 8rem);
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      background: linear-gradient(135deg, #1bc4f8, #a855f7, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 40px rgba(27,196,248,0.9));
+      animation: vrBeatPulse 0.5s ease-in-out infinite alternate;
+    ">VR.</div>
+
+    <!-- Waveform bars -->
+    <div id="vr-bars" style="
+      position: relative; z-index: 2;
+      display: flex; align-items: flex-end; gap: 5px;
+      height: 64px; margin-top: 24px;
+    ">
+    </div>
+  </div>
+
+  <style>
+    @keyframes vrBeatPulse {
+      from {
+        transform: scale(1);
+        filter: drop-shadow(0 0 30px rgba(27, 196, 248, 0.7));
+      }
+
+      to {
+        transform: scale(1.08);
+        filter: drop-shadow(0 0 60px rgba(168, 85, 247, 1));
+      }
+    }
+
+    @keyframes vrBarBeat {
+
+      0%,
+      100% {
+        transform: scaleY(0.2);
+      }
+
+      50% {
+        transform: scaleY(1);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #vr-beat-text {
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <!-- VR logo: no navigation, just music + overlay -->
+  <a id="vr-logo" href="javascript:void(0)" aria-label="VR - Play music" role="button">
     VR.
   </a>
+
+  <script>
+    (function () {
+      var vrSound = document.getElementById('vr-sound');
+      var vrLogo = document.getElementById('vr-logo');
+      var overlay = document.getElementById('vr-overlay');
+      var canvas = document.getElementById('vr-canvas');
+      var barsWrap = document.getElementById('vr-bars');
+      var hideTimer = null;
+      var animFrame = null;
+      var isShowing = false;
+
+      /* ---- Build waveform bars ---- */
+      var BAR_COUNT = 28;
+      var bars = [];
+      for (var i = 0; i < BAR_COUNT; i++) {
+        var b = document.createElement('div');
+        var delay = (Math.random() * 0.6).toFixed(2);
+        var dur = (0.35 + Math.random() * 0.45).toFixed(2);
+        B.Sctyle.cssText = [
+          'width:6px', 'border-radius:3px', 'transform-origin:bottom center',
+          'background:linear-gradient(to top,#1bc4f8,#a855f7)',
+          'box-shadow:0 0 8px rgba(27,196,248,0.7)',
+          'height:' + Math.floor(20 + Math.random() * 44) + 'px',
+          'animation:vrBarBeat ' + dur + 's ' + delay + 's ease-in-out infinite'
+        ].join(';');
+        barsWrap.appendChild(b);
+        bars.push(b);
+      }
+
+      /* ---- Canvas rings + particles ---- */
+      var ctx, W, H;
+      var particles = [];
+      var rings = [];
+      var startTime = 0;
+
+      function resize() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function spawnRing() {
+        rings.push({ r: 0, maxR: Math.max(W, H) * 0.75, life: 0 });
+      }
+      function spawnParticles() {
+        for (var i = 0; i < 18; i++) {
+          var angle = Math.random() * Math.PI * 2;
+          var speed = 1.5 + Math.random() * 3.5;
+          particles.push({
+            x: W / 2, y: H / 2,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            r: 2 + Math.random() * 4,
+            life: 0, maxLife: 60 + Math.random() * 60,
+            hue: Math.random() > 0.5 ? '27,196,248' : '168,85,247'
+          });
+        }
+      }
+
+      function drawFrame(ts) {
+        if (!isShowing) return;
+        animFrame = requestAnimationFrame(drawFrame);
+        ctx.clearRect(0, 0, W, H);
+
+        var elapsed = (ts - startTime) / 1000;
+
+        /* Spawn beats roughly every 0.5s */
+        if (Math.floor(elapsed / 0.5) > Math.floor((elapsed - 0.016) / 0.5)) {
+          spawnRing();
+          spawnParticles();
+        }
+
+        /* Draw rings */
+        rings = rings.filter(function (ring) {
+          ring.r += 6;
+          ring.life = ring.r / ring.maxR;
+          if (ring.life >= 1) return false;
+          var alpha = 1 - ring.life;
+          ctx.beginPath();
+          ctx.arc(W / 2, H / 2, ring.r, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(27,196,248,' + (alpha * 0.7) + ')';
+          ctx.lineWidth = 2 + (1 - ring.life) * 4;
+          ctx.stroke();
+          return true;
+        });
+
+        /* Draw particles */
+        particles = particles.filter(function (p) {
+          p.x += p.vx; p.y += p.vy;
+          p.vx *= 0.97; p.vy *= 0.97;
+          p.life++;
+          if (p.life >= p.maxLife) return false;
+          var alpha = 1 - p.life / p.maxLife;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(' + p.hue + ',' + alpha + ')';
+          ctx.fill();
+          return true;
+        });
+      }
+
+      /* ---- Show / hide overlay ---- */
+      function showOverlay() {
+        ctx = canvas.getContext('2d');
+        resize();
+        rings = []; particles = [];
+        isShowing = true;
+        overlay.style.opacity = '1';
+        startTime = performance.now();
+        spawnRing(); spawnParticles();
+        animFrame = requestAnimationFrame(drawFrame);
+
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(hideOverlay, 3000);
+      }
+
+      function hideOverlay() {
+        overlay.style.opacity = '0';
+        /* Wait for fade-out then stop canvas loop */
+        setTimeout(function () {
+          isShowing = false;
+          cancelAnimationFrame(animFrame);
+          rings = []; particles = [];
+          if (ctx) ctx.clearRect(0, 0, W, H);
+        }, 450);
+      }
+
+      /* ---- Main trigger ---- */
+      function onVrTap(e) {
+        e.preventDefault();
+        vrSound.currentTime = 0;
+        vrSound.play().catch(function () { });
+        showOverlay();
+      }
+
+      vrLogo.addEventListener('click', onVrTap);
+      vrLogo.addEventListener('touchstart', onVrTap, { passive: false });
+    })();
+  </script>
 
   <!-- ===== DYNAMIC ISLAND FLOATING NAV ===== -->
   <nav id="dynamic-island-nav" aria-label="Dynamic Island Navigation">
@@ -1931,8 +2156,7 @@
       </a>
 
       <!-- Resume -->
-      <a href="RESUME-2.pdf" target="_blank" rel="noopener noreferrer" class="di-item" role="menuitem"
-        aria-label="Resume">
+      <a href="#resume" class="di-item" role="menuitem" aria-label="Resume">
         <i class="di-icon fas fa-file-alt"></i>
         <span class="di-label">Resume</span>
       </a>
@@ -2181,151 +2405,135 @@
 
     <!-- ===== ABOUT SECTION ===== -->
     <section id="about" class="py-24 relative overflow-hidden" aria-label="About Vicky Raj">
-
-      <!-- Ambient background blobs & grid (transferred from Hero) -->
-      <div class="absolute inset-0 z-0 overflow-hidden bg-[#050505] pointer-events-none" aria-hidden="true">
-        <div class="absolute top-0 left-1/4 w-96 h-96 bg-purple-900/25 rounded-full blur-[128px] animate-blob">
-        </div>
-        <div
-          class="absolute top-1/3 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-[128px] animate-blob animation-delay-2000">
-        </div>
-        <div
-          class="absolute bottom-0 left-1/3 w-96 h-96 bg-blue-900/25 rounded-full blur-[128px] animate-blob animation-delay-4000">
-        </div>
-
-        <div class="absolute inset-0" style="
-              background-image: radial-gradient(
-                rgba(255, 255, 255, 0.1) 1px,
-                transparent 1px
-              );
-              background-size: 50px 50px;
-              opacity: 0.5;
-            "></div>
-      </div>
-
       <div class="container mx-auto px-6 relative z-10">
+        <div class="max-w-5xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
 
-        <!-- Section heading -->
-        <header class="text-center mb-16 reveal-text">
-          <p class="text-accent font-mono text-sm tracking-[0.3em] uppercase mb-3">Get to know me</p>
-          <h2 class="text-4xl md:text-5xl font-bold">
-            <span class="text-accent">01.</span> About Me
-          </h2>
-        </header>
-
-        <!-- Main two-column grid -->
-        <div class="max-w-5xl mx-auto grid lg:grid-cols-5 gap-10 items-start">
-
-          <!-- LEFT: photo + quick-facts column -->
-          <aside class="lg:col-span-2 reveal-text flex flex-col gap-6">
-
-            <!-- Profile picture card -->
-            <div class="glass-card rounded-3xl overflow-hidden p-1 spotlight-card">
-              <div class="relative rounded-[22px] overflow-hidden aspect-[4/5]">
-                <img src="about-profile.png" loading="lazy" decoding="async" onerror="this.src='profile.jpg'"
-                  alt="Vicky Raj - student, developer, data analyst" class="w-full h-full object-cover object-top" />
-                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-5">
+          <!-- LEFT: Editorial Portrait Card + Quick-Facts Strip -->
+          <aside class="lg:col-span-5 flex flex-col gap-6 reveal-text">
+            <figure class="glass-card rounded-3xl overflow-hidden p-2 spotlight-card max-w-sm mx-auto w-full">
+              <div class="relative rounded-2xl overflow-hidden aspect-[4/5]">
+                <img src="about-profile.png" loading="lazy" decoding="async"
+                  onerror="this.onerror=null;this.src='profile.jpg'"
+                  alt="Vicky Raj - CS &amp; Data Analytics student at IIT Patna"
+                  class="w-full h-full object-cover object-top" />
+                <figcaption
+                  class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-6">
                   <p class="font-bold text-white text-lg leading-tight">Vicky Raj</p>
-                  <p class="text-accent text-xs font-mono mt-1">B.S. CS &amp; Data Analytics &middot; IIT Patna</p>
-                  <p class="text-gray-400 text-xs mt-0.5">
-                    <i class="fas fa-map-marker-alt text-accent/70 mr-1" aria-hidden="true"></i>Patna,Bihar, India
+                  <p class="font-mono text-xs mt-1" style="color: var(--color-accent-cyan);">
+                    B.Sc. CS &amp; Data Analytics &middot; IIT Patna
                   </p>
-                </div>
+                  <p class="text-gray-400 text-xs mt-1">
+                    <i class="fas fa-map-marker-alt mr-1" style="color: var(--color-accent-cyan);"
+                      aria-hidden="true"></i>Patna, Bihar, India
+                  </p>
+                </figcaption>
               </div>
-            </div>
+            </figure>
 
-            <!-- Quick-facts strip -->
-            <div class="glass-card rounded-2xl p-5 grid grid-cols-2 gap-4 reveal-text" style="transition-delay:100ms">
+            <!-- Quick-facts 2x2 strip -->
+            <div class="glass-card rounded-2xl p-4 grid grid-cols-2 gap-4 max-w-sm mx-auto w-full">
               <div
-                class="flex flex-col items-center text-center p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors">
-                <i class="fas fa-graduation-cap text-2xl text-accent mb-2" aria-hidden="true"></i>
+                class="flex flex-col items-center text-center p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors">
+                <i class="fas fa-graduation-cap text-2xl mb-2" style="color: var(--color-accent-cyan);"
+                  aria-hidden="true"></i>
                 <span class="font-bold text-white text-sm">IIT Patna</span>
-                <span class="text-[10px] text-gray-400 mt-0.5">B.S. CS &amp; DA</span>
+                <span class="text-[11px] text-gray-400 mt-1">B.Sc. CS &amp; DA</span>
               </div>
               <div
-                class="flex flex-col items-center text-center p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors">
-                <i class="fas fa-robot text-2xl text-accent mb-2" aria-hidden="true"></i>
+                class="flex flex-col items-center text-center p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors">
+                <i class="fas fa-robot text-2xl mb-2" style="color: var(--color-accent-cyan);" aria-hidden="true"></i>
                 <span class="font-bold text-white text-sm">AI &amp; GenAI</span>
-                <span class="text-[10px] text-gray-400 mt-0.5">Automation &amp; Tools</span>
+                <span class="text-[11px] text-gray-400 mt-1">Automation &amp; Tools</span>
               </div>
               <div
-                class="flex flex-col items-center text-center p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors">
-                <i class="fas fa-chart-line text-2xl text-accent mb-2" aria-hidden="true"></i>
+                class="flex flex-col items-center text-center p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors">
+                <i class="fas fa-chart-line text-2xl mb-2" style="color: var(--color-accent-cyan);"
+                  aria-hidden="true"></i>
                 <span class="font-bold text-white text-sm">Analytics</span>
-                <span class="text-[10px] text-gray-400 mt-0.5">Python &amp; Power BI</span>
+                <span class="text-[11px] text-gray-400 mt-1">Python &amp; Visualization</span>
               </div>
               <div
-                class="flex flex-col items-center text-center p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors">
-                <i class="fas fa-cogs text-2xl text-accent mb-2" aria-hidden="true"></i>
+                class="flex flex-col items-center text-center p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors">
+                <i class="fas fa-cogs text-2xl mb-2" style="color: var(--color-accent-cyan);" aria-hidden="true"></i>
                 <span class="font-bold text-white text-sm">Automation</span>
-                <span class="text-[10px] text-gray-400 mt-0.5">Workflows &amp; n8n</span>
+                <span class="text-[11px] text-gray-400 mt-1">Workflows &amp; n8n</span>
               </div>
             </div>
-
-
           </aside>
 
-          <!-- RIGHT: bio text column -->
-          <article class="lg:col-span-3 flex flex-col gap-8">
+          <!-- RIGHT: Concise Story, Real Stats & Non-Redundant CTAs -->
+          <div class="lg:col-span-7 reveal-text" style="transition-delay: 120ms">
+            <header class="mb-6">
+              <p class="flex items-center gap-4 mb-4 font-mono text-xs font-medium uppercase tracking-[0.28em]"
+                style="color: var(--color-accent-cyan);">
+                01. About Me
+                <span class="flex-1 max-w-14 h-px"
+                  style="background: linear-gradient(90deg, var(--color-accent-cyan), transparent);"
+                  aria-hidden="true"></span>
+              </p>
+              <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight text-white">
+                Built on Curiosity.<br />
+                <span class="text-gradient">Tested in the Real World.</span>
+              </h2>
+            </header>
 
-            <!-- Intro paragraph -->
-            <div class="glass-card rounded-2xl p-7 reveal-text spotlight-card" style="transition-delay:50ms">
-              <p class="text-gray-300 leading-relaxed text-base md:text-lg">
-                Hi, I'm <strong class="text-white">Vicky Raj</strong> &mdash; a student from
-                <strong class="text-white">Bihar, India</strong>, currently pursuing a
-                <strong class="text-accent">B.S. in Computer Science &amp; Data Analytics</strong> at
-                <strong class="text-white">IIT Patna</strong>.
-              </p>
-              <p class="text-gray-300 leading-relaxed text-base md:text-lg mt-4">
-                I've always been curious about how things work, especially when it comes to technology.
-                My journey started with simple experiments and a lot of curiosity, and gradually grew into
-                a habit of <span class="text-accent font-semibold">learning, creating, breaking things, and trying
-                  again</span>.
-                I don't really like following a fixed path &mdash; I prefer exploring different ideas and seeing
-                where they take me.
-              </p>
-            </div>
+            <p class="text-gray-300 text-base md:text-lg leading-relaxed mb-6 max-w-[58ch]">
+              I&rsquo;m a <strong class="text-white">Computer Science &amp; Data Analytics</strong> undergraduate at
+              <strong class="text-white">IIT Patna</strong> from <strong class="text-white">Patna</strong>, <strong
+                class="text-white">Bihar</strong>,
+              interested in building practical solutions at the intersection of Data domin, Wed.dev, AI Automation &
+              Editing,
+              with
+              <strong class="text-white">10+ months of startup experience</strong>,
+              <strong class="text-white">2 freelance project deliveries</strong> including an Android inventory
+              management app actively used across 3 hardware stores and a
+              <strong class="text-white">2nd-place finish at Hack4Brahma</strong>, I&rsquo;ve learned that technology
+              matters most when it solves real problems. I enjoy learning, experimenting, and turning ideas into
+              solutions people can actually use.
+            </p>
 
-            <!-- Craft & Journey narrative -->
-            <div class="glass-card rounded-2xl p-7 reveal-text spotlight-card" style="transition-delay:100ms">
-              <p class="text-gray-300 leading-relaxed text-base md:text-lg">
-                I take data from <span class="text-accent font-semibold">raw to ready</span> &mdash; cleaning, modeling,
-                and transforming complex numbers into clear, decision-ready visual stories using <strong
-                  class="text-white">Python, SQL, Data Visualization, and Machine Learning</strong>.
-              </p>
-              <p class="text-gray-300 leading-relaxed text-base md:text-lg mt-4">
-                Beyond analytics, I bring a creative edge with <strong class="text-white">design and video
-                  editing</strong>, while engineering <strong class="text-accent">smart automation workflows</strong>
-                that eliminate repetitive tasks and boost efficiency.
-              </p>
-              <p class="text-gray-300 leading-relaxed text-base md:text-lg mt-4 text-gray-300/90">
-                This portfolio is an evolving reflection of that journey &mdash; the challenges I've tackled, the tools
-                I've explored, and the curious builder I'm becoming along the way.
-              </p>
-            </div>
-
-            <!-- AI Superpower Quote callout -->
-            <blockquote class="relative glass-card rounded-2xl p-7 border border-accent/30 overflow-hidden reveal-text"
-              style="transition-delay:200ms" aria-label="Personal philosophy quote">
-              <div class="absolute -top-10 -right-10 w-40 h-40 bg-accent/10 rounded-full blur-2xl pointer-events-none"
-                aria-hidden="true"></div>
-              <div class="flex items-start gap-4">
-                <div
-                  class="flex-shrink-0 w-12 h-12 rounded-xl bg-accent/15 flex items-center justify-center border border-accent/30 shadow-[0_0_16px_rgba(27,196,248,0.25)]">
-                  <i class="fas fa-microchip text-accent text-lg" aria-hidden="true"></i>
-                </div>
-                <div>
-                  <p class="text-white text-base md:text-lg font-semibold italic leading-relaxed">
-                    &ldquo;I'm just a normal person who uses AI as a superpower to make complex things look
-                    simple.&rdquo;
-                  </p>
-                  <footer class="mt-3 text-xs text-gray-500 font-mono tracking-wider">&mdash; Vicky Raj</footer>
-                </div>
+            <!-- Real-World Proof Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+              <div class="glass-card rounded-2xl p-4 text-center">
+                <span class="block font-tech text-2xl font-bold mb-1 tabular-nums"
+                  style="color: var(--color-accent-green);">2</span>
+                <span class="block font-mono text-[10px] uppercase tracking-widest text-gray-400">Freelance </span>
               </div>
+              <div class="glass-card rounded-2xl p-4 text-center">
+                <span class="block font-tech text-2xl font-bold mb-1 tabular-nums"
+                  style="color: var(--color-accent-purple);">12+</span>
+                <span class="block font-mono text-[10px] uppercase tracking-widest text-gray-400">Projects</span>
+              </div>
+              <!-- <div class="glass-card rounded-2xl p-4 text-center">
+                <span class="block font-tech text-2xl font-bold mb-1 tabular-nums"
+                  style="color: var(--color-accent-blue);">140+</span>
+                <span class="block font-mono text-[10px] uppercase tracking-widest text-gray-400">Days of ML</span>
+              </div> -->
+            </div>
+
+            <!-- Philosophy Quote -->
+            <blockquote class="mb-8 pl-4 italic text-sm md:text-base leading-relaxed text-gray-400"
+              style="border-left: 2px solid var(--color-accent-cyan);">
+              &ldquo;I'm just a normal person who uses AI as a superpower&mdash;to make complex things look
+              simple.&rdquo;
             </blockquote>
 
+            <!-- CTAs (distinct from Hero's View Projects / Contact Me) -->
+            <div class="flex flex-wrap gap-4">
+              <a href="RESUME-2.pdf" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-6 py-3 font-bold rounded-full text-black text-sm transition-all"
+                style="background: var(--color-accent-cyan); box-shadow: 0 0 24px rgba(27, 196, 248, 0.3);">
+                <i class="fas fa-file-arrow-down" aria-hidden="true"></i>
+                Resume
+              </a>
+              <a href="#experience"
+                class="inline-flex items-center gap-2 px-6 py-3 font-medium rounded-full text-sm text-white border border-white/15 hover:border-accent/50 hover:bg-white/5 transition-all">
+                My Journey
+                <i class="fas fa-arrow-down text-xs" style="color: var(--color-accent-cyan);" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
 
-          </article>
         </div>
       </div>
     </section>
@@ -2390,7 +2598,7 @@
                   </div>
                   <time
                     class="px-3.5 py-1 rounded-full bg-accent/10 border border-accent/25 text-xs text-accent font-mono font-medium whitespace-nowrap">
-                    Aug 2026 &middot; 1 mo
+                    July 2026 &middot; 1 mo
                   </time>
                 </div>
 
@@ -2661,7 +2869,7 @@
                   class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 mb-6 pb-4 border-b border-white/10">
                   <div>
                     <h3 class="text-xl font-bold text-white flex items-center gap-2">
-                      <span>B.Sc. in Computer Science &amp; Data Analytics</span>
+                      <span>B.Scc. in Computer Science &amp; Data Analytics</span>
                     </h3>
                     <p class="text-yellow-400 font-mono text-sm mt-1">
                       Indian Institute of Technology Patna (IIT Patna)
@@ -3237,18 +3445,41 @@
                   class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-accent to-purple-500 text-black font-semibold text-sm hover:brightness-110 shadow-lg shadow-accent/20 transition-all transform hover:-translate-y-0.5">
                   Explore GenAI Studio &rarr;
                 </a>
-                <button type="button" id="open-ai-music-player"
-                  aria-controls="ai-music-studio-mount"
+                <a href="https://www.flowmusic.app/playlist/ac5a7288-b99e-40a8-9d00-2914d56b8f50" target="_blank"
+                  rel="noopener noreferrer"
                   class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-purple-500/40 bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 hover:text-white text-sm font-medium transition-all">
                   <i class="fas fa-music text-xs text-purple-400"></i> AI Music Playlist <i
-                    class="fas fa-arrow-down text-[10px] opacity-70 ml-1"></i>
-                </button>
+                    class="fas fa-external-link-alt text-[10px] opacity-70 ml-1"></i>
+                </a>
               </div>
             </figcaption>
 
-            <!-- Interactive vinyl player -->
-            <div id="ai-music-studio-mount" class="min-w-0 w-full" tabindex="-1"
-              aria-label="Vicky AI Music Studio"></div>
+            <!-- Visual Feature Preview Grid (compact icon-only tiles on mobile, full cards on desktop) -->
+            <div class="grid grid-cols-2 lg:grid-cols-1 gap-3 lg:gap-4">
+              <a href="genai.html#video-section" aria-label="AI Video Production"
+                title="AI Video Production"
+                class="p-4 lg:p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-accent/40 transition-all flex flex-col items-center lg:items-start justify-center gap-3 group">
+                <div
+                  class="w-12 h-12 lg:w-10 lg:h-10 rounded-xl bg-accent/15 text-accent flex items-center justify-center text-xl lg:text-lg group-hover:scale-110 transition-transform">
+                  <i class="fas fa-film" aria-hidden="true"></i>
+                </div>
+                <h4 class="hidden lg:block text-white font-semibold text-sm">AI Video Production</h4>
+                <p class="hidden lg:block text-gray-400 text-xs leading-relaxed">Prompt-to-video motion direction, camera pacing &amp;
+                  narrative cinematography with Google Veo.</p>
+              </a>
+
+              <a href="genai.html#music-section" aria-label="Synthetic Soundtracks"
+                title="Synthetic Soundtracks"
+                class="p-4 lg:p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-purple-400/40 transition-all flex flex-col items-center lg:items-start justify-center gap-3 group">
+                <div
+                  class="w-12 h-12 lg:w-10 lg:h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-xl lg:text-lg group-hover:scale-110 transition-transform">
+                  <i class="fas fa-headphones" aria-hidden="true"></i>
+                </div>
+                <h4 class="hidden lg:block text-white font-semibold text-sm">Synthetic Soundtracks</h4>
+                <p class="hidden lg:block text-gray-400 text-xs leading-relaxed">Curated FlowMusic generative playlist &amp; sonic
+                  prompt design.</p>
+              </a>
+            </div>
           </div>
         </figure>
       </div>
@@ -3613,7 +3844,8 @@
               <i class="fas fa-circle-notch fa-spin text-3xl"></i>
             </div>
 
-            <iframe src="RESUME-2.pdf#toolbar=0&navpanes=0&scrollbar=1&view=FitH" class="w-full h-full relative z-10"
+            <iframe data-src="RESUME-2.pdf#toolbar=0&navpanes=0&scrollbar=1&view=FitH" loading="lazy"
+              id="resume-pdf-frame" class="w-full h-full relative z-10"
               title="Resume Preview">
               <div class="flex flex-col items-center justify-center h-full text-center p-10">
                 <p class="text-gray-400 mb-4">
@@ -4192,14 +4424,6 @@
           <!-- ── LEFT: Identity + CTA ── -->
           <div class="reveal-text" style="display: flex; flex-direction: column; gap: 28px;">
 
-            <!-- Availability badge -->
-            <div>
-              <span class="ft-avail-badge" role="status" aria-label="Currently available for opportunities">
-                <span class="ft-avail-dot" aria-hidden="true"></span>
-                Available for Opportunities
-              </span>
-            </div>
-
             <!-- Headline -->
             <div>
               <p class="ft-col-label">Get in Touch</p>
@@ -4215,7 +4439,7 @@
               projects that solve meaningful problems.
             </p>
 
-            <!-- Highlighted availability line (distinct typography & glowing treatment) -->
+            <!-- Highlighted availability line -->
             <div class="ft-collab-highlight" style="
               display: inline-flex;
               align-items: center;
@@ -4305,7 +4529,7 @@
                 Vicky Raj
               </p>
               <p style="font-size: 0.85rem; color: rgba(255,255,255,0.55); margin-bottom: 16px; line-height: 1.6;">
-                Data Analyst &amp;Automation Enthusiast<br>
+                Data Analyst &amp; Automation Enthusiast<br>
                 Python · SQL · Power BI · ML
               </p>
               <!-- Thin neon accent rule -->
@@ -4349,7 +4573,7 @@
     <div class="ft-strip" style="position: relative; z-index: 2; border-top: 1px solid rgba(255,255,255,0.04);">
       <div class="ft-strip-inner">
         <p class="ft-tagline">
-          <strong>From raw data</strong> to useful decisions.
+          Patna, Bihar &middot; IIT Patna
         </p>
         <p class="ft-copyright">
           &copy;&nbsp;<span id="footer-year"></span>&nbsp;Vicky Raj.
@@ -4556,7 +4780,7 @@
       // These effects caused elements to shift on scroll across all devices.
       // Hover animations are handled purely via CSS for stable, GPU-composited transitions.
 
-      // === SMOOTH SCROLL WITH OFFSET ===
+      // === SMOOTH SCROLL WITH OFFSET (respects prefers-reduced-motion & reveals target) ===
       document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener("click", function (e) {
           const href = this.getAttribute("href");
@@ -4566,37 +4790,42 @@
           const target = document.querySelector(href);
 
           if (target) {
+            target.querySelectorAll(".reveal-text:not(.is-visible)").forEach((el) => {
+              el.classList.add("is-visible");
+            });
+            const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             const offsetTop = target.offsetTop - 80;
             window.scrollTo({
               top: offsetTop,
-              behavior: "smooth",
+              behavior: prefersReduced ? "auto" : "smooth",
             });
           }
         });
       });
 
-      // === ACTIVE NAV LINK ON SCROLL ===
-      const sections = document.querySelectorAll("section[id]");
-      const navLinks = document.querySelectorAll(".nav-link");
+      // === LAZY-LOAD RESUME PDF WHEN USER SCROLLS OR JUMPS TO #resume ===
+      (function initLazyResumeFrame() {
+        const frame = document.getElementById("resume-pdf-frame");
+        if (!frame || !frame.dataset.src) return;
 
-      window.addEventListener("scroll", () => {
-        let current = "";
-
-        sections.forEach((section) => {
-          const sectionTop = section.offsetTop;
-          const sectionHeight = section.clientHeight;
-          if (window.pageYOffset >= sectionTop - 100) {
-            current = section.getAttribute("id");
+        function loadFrame() {
+          if (!frame.getAttribute("src") && frame.dataset.src) {
+            frame.setAttribute("src", frame.dataset.src);
           }
-        });
+        }
 
-        navLinks.forEach((link) => {
-          link.classList.remove("active");
-          if (link.getAttribute("href") === `#${current}`) {
-            link.classList.add("active");
-          }
-        });
-      });
+        if ("IntersectionObserver" in window) {
+          const resumeObserver = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              resumeObserver.disconnect();
+              loadFrame();
+            }
+          }, { rootMargin: "450px 0px" });
+          resumeObserver.observe(frame);
+        } else {
+          window.addEventListener("load", loadFrame, { once: true });
+        }
+      })();
 
       // === GALLERY SLIDESHOW ===
       const track = document.getElementById("carousel-track");
@@ -4656,13 +4885,20 @@
           });
         });
 
-        // Auto Slide
+        // Auto Slide only when #gallery is in view & reduced-motion is off
+        const prefersReducedGallery = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let isGalleryVisible = false;
+
         const startAutoSlide = () => {
+          if (prefersReducedGallery || !isGalleryVisible || autoSlideInterval) return;
           autoSlideInterval = setInterval(moveToNextSlide, 4000);
         };
 
         const stopAutoSlide = () => {
-          clearInterval(autoSlideInterval);
+          if (autoSlideInterval) {
+            clearInterval(autoSlideInterval);
+            autoSlideInterval = null;
+          }
         };
 
         const resetAutoSlide = () => {
@@ -4670,8 +4906,15 @@
           startAutoSlide();
         };
 
-        // Start
-        startAutoSlide();
+        if ("IntersectionObserver" in window && !prefersReducedGallery) {
+          const gallerySection = document.getElementById("gallery") || track;
+          const galleryObs = new IntersectionObserver((entries) => {
+            isGalleryVisible = entries.some((e) => e.isIntersecting);
+            if (isGalleryVisible) startAutoSlide();
+            else stopAutoSlide();
+          }, { threshold: 0.15 });
+          galleryObs.observe(gallerySection);
+        }
 
         // Pause on hover
         const carouselContainer = track.parentElement;
@@ -4765,13 +5008,19 @@
             di.classList.remove('di-scrolled');
           }
 
-          // Active section highlight
+          // Active section highlight (clear Gallery highlight once user reaches Footer #contact)
           let currentId = '';
           sections.forEach(sec => {
             if (scrollY >= sec.offsetTop - 120) {
               currentId = sec.getAttribute('id');
             }
           });
+
+          const contactFooter = document.getElementById('contact');
+          if (contactFooter && (scrollY + window.innerHeight * 0.65 >= contactFooter.offsetTop ||
+            scrollY + window.innerHeight >= document.documentElement.scrollHeight - 80)) {
+            currentId = '';
+          }
 
           diItems.forEach(item => {
             const href = item.getAttribute('href');
@@ -4844,10 +5093,11 @@
 
     });
   </script>
-  <!-- Spotlight Border Motion Script -->
+  <!-- Spotlight Border Motion Script (desktop hover pointers only) -->
   <script>
     (function () {
       function initSpotlight() {
+        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
         var cards = document.querySelectorAll('.glass-card');
         cards.forEach(function (card) {
           card.classList.add('spotlight-card');
@@ -4868,26 +5118,7 @@
     })();
   </script>
   <!-- React Bits: Galaxy & GradientASCII Interactive WebGL Component Scripts -->
-  <script src="assets/music/music-data.js?v=20261123-2" defer></script>
-  <script src="assets/music/music-player.js?v=20261123-2" defer></script>
   <script src="galaxy.js" defer></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      const playlistButton = document.getElementById('open-ai-music-player');
-      const musicPlayer = document.getElementById('ai-music-studio-mount');
-      if (!playlistButton || !musicPlayer) return;
-
-      playlistButton.addEventListener('click', function () {
-        musicPlayer.scrollIntoView({
-          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-          block: 'center'
-        });
-        window.setTimeout(function () {
-          musicPlayer.focus({ preventScroll: true });
-        }, 350);
-      });
-    });
-  </script>
   <script>
     (function () {
       const skillsBg = document.getElementById('skills-ascii-bg');
@@ -4916,5 +5147,6 @@
       }
     })();
   </script>
+</body>
 
 </html>
