@@ -3,8 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vicky Raj | All Certifications</title>
-  <meta name="description" content="Complete list of certifications earned by Vicky Raj – Data Analyst & Developer." />
+  <title>Vicky Raj | Certifications &amp; Achievements | IIT Patna</title>
+  <meta name="description" content="Verified certifications, hackathon honors, and technical credentials earned by Vicky Raj, CS &amp; Data Analytics undergraduate at IIT Patna." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://vickyrajiit.vercel.app/certifications.html" />
+
+  <!-- Open Graph & Twitter/X -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Vicky Raj Portfolio" />
+  <meta property="og:title" content="Vicky Raj | Certifications &amp; Achievements | IIT Patna" />
+  <meta property="og:description" content="Verified certifications, hackathon honors, and technical credentials earned by Vicky Raj, CS &amp; Data Analytics undergraduate at IIT Patna." />
+  <meta property="og:url" content="https://vickyrajiit.vercel.app/certifications.html" />
+  <meta property="og:image" content="https://vickyrajiit.vercel.app/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Vicky Raj | Certifications &amp; Achievements | IIT Patna" />
+  <meta name="twitter:description" content="Verified certifications, hackathon honors, and technical credentials earned by Vicky Raj (IIT Patna)." />
+  <meta name="twitter:image" content="https://vickyrajiit.vercel.app/og-image.jpg" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Vicky Raj — Certifications & Achievements",
+      "url": "https://vickyrajiit.vercel.app/certifications.html",
+      "description": "Verified certifications, hackathon honors, and technical credentials earned by Vicky Raj, CS & Data Analytics undergraduate at IIT Patna.",
+      "about": {
+        "@type": "Person",
+        "name": "Vicky Raj",
+        "url": "https://vickyrajiit.vercel.app/",
+        "sameAs": [
+          "https://github.com/vicky-tec",
+          "https://www.linkedin.com/in/vicky-raj-090760282/",
+          "https://kaggle.com/vickyrazzz"
+        ]
+      }
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;600;700&family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
@@ -118,14 +152,21 @@
     /* ── SCROLL REVEAL ── */
     .reveal{opacity:0;transform:translateY(28px);transition:opacity .55s ease,transform .55s ease}
     .reveal.visible{opacity:1;transform:translateY(0)}
+
+    /* ── MOBILE TAP TARGETS ── */
+    @media(max-width:768px){
+      .back-btn,.btn-o,.btn-s,.course-card a,footer a{min-height:44px;display:inline-flex;align-items:center;padding:10px 16px}
+      .lb-close{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+      footer p{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+    }
   </style>
 </head>
 <body>
   <div class="blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
 
   <header>
-    <a href="index.html" class="brand">VR.</a>
-    <a href="index.html#certificates" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+    <a href="/" class="brand" aria-label="Vicky Raj Portfolio Home">VR.</a>
+    <a href="/#certificates" class="back-btn"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Portfolio</a>
   </header>
 
   <main>
@@ -149,7 +190,7 @@
       <!-- Reliance Foundation Skilling Academy -->
       <article class="gc cert-card reveal" style="border:1px solid rgba(27,196,248,0.35);">
         <div class="img-wrap cursor-pointer" onclick="openLb('image copy.png','Reliance Foundation Skilling Academy - Computer Basics and Accounting')">
-          <img src="image copy.png" alt="Reliance Foundation Skilling Academy - Computer Basics and Accounting" />
+          <img src="image copy.png" width="1402" height="947" loading="lazy" decoding="async" alt="Reliance Foundation Skilling Academy - Computer Basics and Accounting" />
         </div>
         <div class="body">
           <h3>Computer Basics &amp; Accounting</h3>
@@ -161,7 +202,7 @@
           </div>
           <div class="cert-actions">
             <button class="btn-o" onclick="openLb('image copy.png','Reliance Foundation Skilling Academy - Computer Basics and Accounting')">
-              <i class="fas fa-expand"></i> View Full Image &rarr;
+              <i class="fas fa-expand" aria-hidden="true"></i> View Full Image &rarr;
             </button>
           </div>
         </div>
@@ -170,9 +211,9 @@
       <!-- OCI -->
       <article class="gc cert-card reveal">
         <div class="img-wrap">
-          <img src="https://raw.githubusercontent.com/vicky-tec/PortFoilo/main/Screenshot%202025-09-17%20222409.png"
+          <img src="OCI.png" width="1307" height="923" loading="lazy" decoding="async"
             alt="Oracle OCI AI Foundations Associate"
-            onerror="this.src='https://placehold.co/600x400/0a0a0a/1bc4f8?text=OCI'" />
+            onerror="this.src='image.png'" />
         </div>
         <div class="body">
           <h3>OCI Foundations Associate</h3>
@@ -188,8 +229,8 @@
       <!-- Hack4Brahma -->
       <article class="gc cert-card reveal">
         <div class="img-wrap">
-          <img src="hack4brahma.jpg" alt="Hack Days Patna 2nd Runner-Up"
-            onerror="this.src='https://placehold.co/600x400/0a0a0a/1bc4f8?text=Hack4Brahma'" />
+          <img src="hack4brahma.jpg" width="1280" height="905" loading="lazy" decoding="async" alt="Hack Days Patna 2nd Runner-Up"
+            onerror="this.src='image.png'" />
         </div>
         <div class="body">
           <h3>Hack Days Patna by Hack4Brahma</h3>
@@ -202,7 +243,7 @@
           </div>
           <div class="cert-actions">
             <a href="https://drive.google.com/file/d/1CXJ2NT5SDNRHUFyUfnCQkkibHmWlKjTO/view?usp=sharing"
-              target="_blank" class="btn-s"><i class="fas fa-external-link-alt"></i> View Certificate</a>
+              target="_blank" rel="noopener noreferrer" class="btn-s"><i class="fas fa-external-link-alt" aria-hidden="true"></i> View Certificate</a>
           </div>
         </div>
       </article>
@@ -210,9 +251,9 @@
       <!-- NISM — equal 4th card -->
       <article class="gc cert-card reveal">
         <div class="img-wrap">
-          <img src="Screenshot 2026-07-20 135641.png"
+          <img src="Screenshot 2026-07-20 135641.png" width="1400" height="960" loading="lazy" decoding="async"
             alt="NISM SEBI National Financial Literacy Quiz 2026"
-            onerror="this.src='https://placehold.co/600x400/0a0a0a/1bc4f8?text=NISM'" />
+            onerror="this.src='image.png'" />
         </div>
         <div class="body">
           <h3>National Financial Literacy Quiz 2026</h3>
@@ -243,8 +284,8 @@
           <h4>Generative AI for All</h4>
           <p class="sub">Physics Wallah &times; Microsoft &bull; Dec 2025</p>
         </div>
-        <a href="https://drive.google.com/file/d/1NZE_8NH5bdlNblrwOQXJmD5ng5fEd0ka/view?usp=sharing" target="_blank">
-          <i class="fas fa-external-link-alt fa-xs"></i> View Credential
+        <a href="https://drive.google.com/file/d/1NZE_8NH5bdlNblrwOQXJmD5ng5fEd0ka/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-external-link-alt fa-xs" aria-hidden="true"></i> View Credential
         </a>
       </article>
 
@@ -254,8 +295,8 @@
           <h4>DevFest Motihari 2025</h4>
           <p class="sub">GDG Cloud Motihari &bull; Nov 2025</p>
         </div>
-        <a href="https://drive.google.com/file/d/1Z_pSpSdNrwjnXDUquOXARCG5U1wo3Mj1/view?usp=drive_link" target="_blank">
-          <i class="fas fa-external-link-alt fa-xs"></i> View Credential
+        <a href="https://drive.google.com/file/d/1Z_pSpSdNrwjnXDUquOXARCG5U1wo3Mj1/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-external-link-alt fa-xs" aria-hidden="true"></i> View Credential
         </a>
       </article>
 
@@ -265,8 +306,8 @@
           <h4>Gen-AI Mastermind</h4>
           <p class="sub">Outskill &bull; 2025</p>
         </div>
-        <a href="https://drive.google.com/file/d/10iRIZHCVDplgpIPiVnhN81rabi7qA_1s/view?usp=sharing" target="_blank">
-          <i class="fas fa-external-link-alt fa-xs"></i> View Credential
+        <a href="https://drive.google.com/file/d/10iRIZHCVDplgpIPiVnhN81rabi7qA_1s/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-external-link-alt fa-xs" aria-hidden="true"></i> View Credential
         </a>
       </article>
 
@@ -276,8 +317,8 @@
           <h4>Power BI Workshop</h4>
           <p class="sub">Office Master &bull; 2025</p>
         </div>
-        <a href="https://drive.google.com/file/d/1u3lbbn2_cKNcJnetnUOo8cfEVAdJA3rW/view?usp=drive_link" target="_blank">
-          <i class="fas fa-external-link-alt fa-xs"></i> View Credential
+        <a href="https://drive.google.com/file/d/1u3lbbn2_cKNcJnetnUOo8cfEVAdJA3rW/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-external-link-alt fa-xs" aria-hidden="true"></i> View Credential
         </a>
       </article>
 
@@ -287,8 +328,8 @@
           <h4>Excel Workshop</h4>
           <p class="sub">Office Master &bull; 2025</p>
         </div>
-        <a href="https://drive.google.com/file/d/15BcspV58XWEITh68AOKqETB3v1zQYD5q/view?usp=drive_link" target="_blank">
-          <i class="fas fa-external-link-alt fa-xs"></i> View Credential
+        <a href="https://drive.google.com/file/d/15BcspV58XWEITh68AOKqETB3v1zQYD5q/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-external-link-alt fa-xs" aria-hidden="true"></i> View Credential
         </a>
       </article>
 
@@ -298,8 +339,8 @@
           <h4>Generative AI</h4>
           <p class="sub">Simplilearn &bull; 2025</p>
         </div>
-        <a href="https://drive.google.com/file/d/1NZ21SsIq-keP1yHfirKy6HXlEgg71wU_/view?usp=drive_link" target="_blank">
-          <i class="fas fa-external-link-alt fa-xs"></i> View Credential
+        <a href="https://drive.google.com/file/d/1NZ21SsIq-keP1yHfirKy6HXlEgg71wU_/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-external-link-alt fa-xs" aria-hidden="true"></i> View Credential
         </a>
       </article>
 
@@ -309,8 +350,8 @@
           <h4>UI/UX Design</h4>
           <p class="sub">Great Learning &bull; 2024</p>
         </div>
-        <a href="https://drive.google.com/file/d/1yNEBYxJ0L66x4DLZbGP8NoMF8b4bemi-/view?usp=drive_link" target="_blank">
-          <i class="fas fa-external-link-alt fa-xs"></i> View Credential
+        <a href="https://drive.google.com/file/d/1yNEBYxJ0L66x4DLZbGP8NoMF8b4bemi-/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-external-link-alt fa-xs" aria-hidden="true"></i> View Credential
         </a>
       </article>
 
@@ -320,8 +361,8 @@
           <h4>SEBI Investor Awareness Test</h4>
           <p class="sub">SEBI &bull; Feb 2026</p>
         </div>
-        <a href="https://drive.google.com/file/d/1UdDmq18FCbqyiJFCibg-lYFg9S8_5B92/view?usp=sharing" target="_blank">
-          <i class="fas fa-external-link-alt fa-xs"></i> View Credential
+        <a href="https://drive.google.com/file/d/1UdDmq18FCbqyiJFCibg-lYFg9S8_5B92/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-external-link-alt fa-xs" aria-hidden="true"></i> View Credential
         </a>
       </article>
 
@@ -332,16 +373,17 @@
   <div id="lb" class="lb" role="dialog" aria-modal="true" aria-label="Certificate viewer" onclick="closeLb()">
     <div class="lb-inner" onclick="event.stopPropagation()">
       <button class="lb-close" onclick="closeLb()" aria-label="Close"><i class="fas fa-times"></i></button>
-      <img id="lb-img" src="" alt="Certificate" />
+      <img id="lb-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="920" height="650" alt="Selected certificate preview" />
       <p id="lb-cap" class="lb-cap">Click outside to close</p>
     </div>
   </div>
 
   <footer>
     <p>&copy; <span id="yr"></span> Vicky Raj &mdash;
-      <a href="index.html">Back to Portfolio</a> &bull;
-      <a href="https://github.com/vicky-tec" target="_blank">GitHub</a> &bull;
-      <a href="https://www.linkedin.com/in/vicky-raj-090760282/" target="_blank">LinkedIn</a>
+      <a href="/">Back to Portfolio</a> &bull;
+      <a href="https://github.com/vicky-tec" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
+      <a href="https://www.linkedin.com/in/vicky-raj-090760282/" target="_blank" rel="noopener noreferrer">LinkedIn</a> &bull;
+      <a href="https://kaggle.com/vickyrazzz" target="_blank" rel="noopener noreferrer">Kaggle</a>
     </p>
   </footer>
 
