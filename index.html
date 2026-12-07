@@ -82,60 +82,6 @@
           "about": {
             "@id": "https://vickyrajiit.vercel.app/#person"
           }
-        },
-        {
-          "@type": "FAQPage",
-          "@id": "https://vickyrajiit.vercel.app/#faq",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Who is Vicky Raj?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Vicky Raj is a B.Sc. (Hons.) Computer Science and Data Analytics undergraduate at IIT Patna from Bihar, India, with 10+ months of startup experience, 2 freelance project deliveries, and a 2nd-place solo finish at Hack4Brahma Hack Days, Patna."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What is Vicky Raj studying at IIT Patna?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Vicky Raj is pursuing a B.Sc. (Hons.) in Computer Science and Data Analytics at the Indian Institute of Technology Patna (IIT Patna)."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What are Vicky Raj's technical skills?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "His core skills include Python, SQL and MySQL, Excel, Power BI, Pandas, NumPy, Data Visualization, Exploratory Data Analysis, Machine Learning, Generative AI, Large Language Models, RAG, AI Agents, Automation, Streamlit, and Android development with Kotlin and Firebase Firestore."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What is the JP Hardware Android application?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "JP Hardware Inventory is a commercial Android inventory management application built by Vicky Raj using Kotlin, Android Studio, and Firebase Firestore. It tracks stock, purchases, sales, product photos, and low-stock alerts across three hardware stores belonging to a client."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What is Vicky Raj's experience in data analytics and startups?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Vicky Raj has over 10 months of experience across startup product and data teams, including Data Analytics internship work (SQL, Excel, Power BI KPI dashboards) and Product Management and Content Systems internships at Coding Jr."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Where can I find Vicky Raj's GitHub, LinkedIn, and Kaggle profiles?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "You can find Vicky Raj on GitHub at https://github.com/vicky-tec, on LinkedIn at https://www.linkedin.com/in/vicky-raj-090760282/, and on Kaggle at https://kaggle.com/vickyrazzz."
-              }
-            }
-          ]
         }
       ]
     }
@@ -1959,6 +1905,138 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600&family=Caveat&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="/src/styles.css" />
+  <style>
+    .audience-guide {
+      padding: clamp(2.5rem, 6vw, 5rem) 0;
+      background: #080b10;
+      border-block: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .audience-guide__inner {
+      max-width: 1100px;
+      margin-inline: auto;
+    }
+
+    .audience-guide__intro {
+      margin-bottom: 1.5rem;
+    }
+
+    .audience-guide__intro h2 {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .audience-guide__intro p,
+    .audience-guide__status {
+      margin: 0.5rem 0 0;
+      color: #b6c2d0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .audience-guide__choices {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .audience-choice {
+      display: flex;
+      min-height: 76px;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 1rem 1.125rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 0.875rem;
+      background: #10151c;
+      color: #fff;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .audience-choice:hover,
+    .audience-choice[aria-pressed="true"] {
+      border-color: #1bc4f8;
+      background: #10202a;
+    }
+
+    .audience-choice:focus-visible,
+    .audience-all:focus-visible {
+      outline: 2px solid #1bc4f8;
+      outline-offset: 3px;
+    }
+
+    .audience-choice__title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .audience-choice__description {
+      color: #b6c2d0;
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    .audience-guide__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .audience-guide__status {
+      margin: 0;
+      font-size: 0.82rem;
+    }
+
+    .audience-all {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.625rem 0;
+      border: 0;
+      background: transparent;
+      color: #1bc4f8;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .audience-all:hover {
+      color: #fff;
+    }
+
+    @media (max-width: 640px) {
+      .audience-guide__choices {
+        grid-template-columns: 1fr;
+      }
+
+      .audience-choice {
+        min-height: 64px;
+      }
+
+      .audience-guide__footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .audience-choice {
+        transition: none;
+      }
+    }
+  </style>
 </head>
 
 <body class="font-sans antialiased selection:bg-accent selection:text-black">
@@ -2248,6 +2326,12 @@
       </a>
 
       <div class="di-sep" aria-hidden="true"></div>
+
+      <!-- Audience selector -->
+      <a href="#audience-guide" class="di-item" role="menuitem" aria-label="Choose an audience view">
+        <i class="di-icon fas fa-compass"></i>
+        <span class="di-label">Lens</span>
+      </a>
 
       <!-- About -->
       <a href="#about" class="di-item" role="menuitem" aria-label="About">
@@ -2543,6 +2627,39 @@
               </span>
               Ready to collaborate
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="audience-guide" class="audience-guide" aria-labelledby="audience-guide-title">
+      <div class="container mx-auto px-6">
+        <div class="audience-guide__inner">
+          <div class="audience-guide__intro">
+            <h2 id="audience-guide-title">Where would you like to start?</h2>
+            <p>Choose a lens to bring the most relevant work forward. Nothing is hidden.</p>
+          </div>
+          <div class="audience-guide__choices" role="group" aria-label="Choose what to explore first">
+            <button class="audience-choice" type="button" data-audience="recruiter" aria-pressed="false">
+              <span class="audience-choice__title">Recruiter</span>
+              <span class="audience-choice__description">Experience, projects &amp; resume</span>
+            </button>
+            <button class="audience-choice" type="button" data-audience="developer" aria-pressed="false">
+              <span class="audience-choice__title">Developer</span>
+              <span class="audience-choice__description">Projects, tools &amp; technical work</span>
+            </button>
+            <button class="audience-choice" type="button" data-audience="creative" aria-pressed="false">
+              <span class="audience-choice__title">Creative</span>
+              <span class="audience-choice__description">GenAI Studio, gallery &amp; writing</span>
+            </button>
+          </div>
+          <div class="audience-guide__footer">
+            <p id="audience-status" class="audience-guide__status" role="status" aria-live="polite">
+              Explore everything in the portfolio's original order.
+            </p>
+            <button class="audience-all" type="button" data-audience="all" aria-pressed="true">
+              Explore everything <span aria-hidden="true">&rarr;</span>
+            </button>
           </div>
         </div>
       </div>
@@ -3014,7 +3131,7 @@
                   class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 mb-6 pb-4 border-b border-white/10">
                   <div>
                     <h3 class="text-xl font-bold text-white flex items-center gap-2">
-                      <span>B.Scc. in Computer Science &amp; Data Analytics</span>
+                      <span>B.Sc. in Computer Science &amp; Data Analytics</span>
                     </h3>
                     <p class="text-yellow-400 font-mono text-sm mt-1">
                       Indian Institute of Technology Patna (IIT Patna)
@@ -3776,9 +3893,9 @@
 
         <!-- Compact Upcoming Engineering Notes -->
         <div class="max-w-6xl mx-auto">
-          <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+          <div class="flex flex-col items-start gap-2 justify-between border-b border-white/10 pb-3 mb-4 sm:flex-row sm:items-center">
             <span
-              class="text-xs font-mono uppercase tracking-wider text-gray-400 font-semibold flex items-center gap-2">
+              class="min-w-0 text-xs font-mono uppercase tracking-wider text-gray-400 font-semibold flex flex-wrap items-center gap-2">
               <i class="fas fa-terminal text-xs text-accent"></i> Upcoming Engineering Notes
             </span>
             <span class="text-[11px] font-mono text-gray-500">In Progress</span>
@@ -4554,80 +4671,6 @@
     }
   </style>
 
-  <!-- ===== FAQ SECTION (AEO & Quick Facts) ===== -->
-  <section id="faq" class="py-20 relative" aria-label="Frequently Asked Questions about Vicky Raj">
-    <div class="container mx-auto px-6 max-w-4xl">
-      <header class="text-center mb-12 reveal-text">
-        <p class="text-accent font-mono text-xs md:text-sm tracking-[0.28em] uppercase mb-2">Quick Answers</p>
-        <h2 class="text-3xl md:text-4xl font-bold text-white">
-          Frequently Asked <span class="text-accent">Questions</span>
-        </h2>
-      </header>
-
-      <div class="space-y-4">
-        <details class="glass-card rounded-2xl p-6 border border-white/10 group reveal-text">
-          <summary class="cursor-pointer font-semibold text-white text-base md:text-lg list-none flex items-center justify-between gap-4 min-h-[44px]">
-            <span>Who is Vicky Raj?</span>
-            <i class="fas fa-chevron-down text-accent text-xs transition-transform group-open:rotate-180" aria-hidden="true"></i>
-          </summary>
-          <p class="mt-4 text-gray-300 text-sm md:text-base leading-relaxed">
-            Vicky Raj is a B.Sc. (Hons.) Computer Science and Data Analytics undergraduate at IIT Patna from Bihar, India. He has 10+ months of startup product and data experience, 2 freelance project deliveries, and a 2nd-place solo finish at Hack4Brahma Hack Days, Patna.
-          </p>
-        </details>
-
-        <details class="glass-card rounded-2xl p-6 border border-white/10 group reveal-text">
-          <summary class="cursor-pointer font-semibold text-white text-base md:text-lg list-none flex items-center justify-between gap-4 min-h-[44px]">
-            <span>What is Vicky Raj studying at IIT Patna?</span>
-            <i class="fas fa-chevron-down text-accent text-xs transition-transform group-open:rotate-180" aria-hidden="true"></i>
-          </summary>
-          <p class="mt-4 text-gray-300 text-sm md:text-base leading-relaxed">
-            He is pursuing a B.Sc. (Hons.) in Computer Science and Data Analytics at the Indian Institute of Technology Patna (IIT Patna), focusing on data analysis, machine learning, databases, and applied software engineering.
-          </p>
-        </details>
-
-        <details class="glass-card rounded-2xl p-6 border border-white/10 group reveal-text">
-          <summary class="cursor-pointer font-semibold text-white text-base md:text-lg list-none flex items-center justify-between gap-4 min-h-[44px]">
-            <span>What are Vicky Raj&rsquo;s technical skills?</span>
-            <i class="fas fa-chevron-down text-accent text-xs transition-transform group-open:rotate-180" aria-hidden="true"></i>
-          </summary>
-          <p class="mt-4 text-gray-300 text-sm md:text-base leading-relaxed">
-            Python, SQL and MySQL, Excel, Power BI, Pandas, NumPy, Data Visualization, Exploratory Data Analysis (EDA), Machine Learning, Generative AI, Large Language Models (LLMs), RAG, AI Agents, Automation, Streamlit, and Android development with Kotlin and Firebase Firestore.
-          </p>
-        </details>
-
-        <details class="glass-card rounded-2xl p-6 border border-white/10 group reveal-text">
-          <summary class="cursor-pointer font-semibold text-white text-base md:text-lg list-none flex items-center justify-between gap-4 min-h-[44px]">
-            <span>What is the JP Hardware Android application?</span>
-            <i class="fas fa-chevron-down text-accent text-xs transition-transform group-open:rotate-180" aria-hidden="true"></i>
-          </summary>
-          <p class="mt-4 text-gray-300 text-sm md:text-base leading-relaxed">
-            JP Hardware Inventory is a commercial Android inventory management app built by Vicky Raj with Kotlin, Android Studio, and Firebase Firestore. It tracks stock, purchases, sales, product photos, and low-stock alerts across three hardware stores belonging to a client.
-          </p>
-        </details>
-
-        <details class="glass-card rounded-2xl p-6 border border-white/10 group reveal-text">
-          <summary class="cursor-pointer font-semibold text-white text-base md:text-lg list-none flex items-center justify-between gap-4 min-h-[44px]">
-            <span>What is Vicky Raj&rsquo;s experience in data analytics and AI?</span>
-            <i class="fas fa-chevron-down text-accent text-xs transition-transform group-open:rotate-180" aria-hidden="true"></i>
-          </summary>
-          <p class="mt-4 text-gray-300 text-sm md:text-base leading-relaxed">
-            He has completed Data Analytics internship work (SQL, Excel, Power BI KPI dashboards), Product Management and Content Systems internships at Coding Jr, and built end-to-end projects including MAVI.ai (local LLM/RAG assistant) and Power BI business dashboards.
-          </p>
-        </details>
-
-        <details class="glass-card rounded-2xl p-6 border border-white/10 group reveal-text">
-          <summary class="cursor-pointer font-semibold text-white text-base md:text-lg list-none flex items-center justify-between gap-4 min-h-[44px]">
-            <span>Where can I find Vicky Raj&rsquo;s GitHub, LinkedIn, and Kaggle?</span>
-            <i class="fas fa-chevron-down text-accent text-xs transition-transform group-open:rotate-180" aria-hidden="true"></i>
-          </summary>
-          <p class="mt-4 text-gray-300 text-sm md:text-base leading-relaxed">
-            You can view his code on <a href="https://github.com/vicky-tec" target="_blank" rel="noopener noreferrer" class="text-accent underline">GitHub</a>, connect on <a href="https://www.linkedin.com/in/vicky-raj-090760282/" target="_blank" rel="noopener noreferrer" class="text-accent underline">LinkedIn</a>, and explore notebooks on <a href="https://kaggle.com/vickyrazzz" target="_blank" rel="noopener noreferrer" class="text-accent underline">Kaggle</a>.
-          </p>
-        </details>
-      </div>
-    </div>
-  </section>
-
   <footer id="contact" class="relative overflow-hidden"
     style="background: linear-gradient(180deg, #050505 0%, #000000 100%);" role="contentinfo"
     aria-label="Let's Connect &amp; Collaborate">
@@ -4825,6 +4868,77 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", function () {
+      // Reorder existing sections for each audience without hiding portfolio content.
+      (function initAudienceViews() {
+        const main = document.querySelector("main");
+        const guide = document.getElementById("audience-guide");
+        const status = document.getElementById("audience-status");
+        const controls = document.querySelectorAll("[data-audience]");
+        if (!main || !guide || !status || !controls.length) return;
+
+        const sectionOrder = {
+          all: ["about", "experience", "skills", "projects", "genai-studio", "writing", "certificates", "resume", "gallery"],
+          recruiter: ["experience", "projects", "resume", "about", "skills", "certificates", "genai-studio", "writing", "gallery"],
+          developer: ["projects", "skills", "genai-studio", "experience", "about", "writing", "certificates", "resume", "gallery"],
+          creative: ["genai-studio", "gallery", "writing", "projects", "about", "experience", "skills", "certificates", "resume"]
+        };
+        const statusCopy = {
+          all: "Explore everything in the portfolio's original order.",
+          recruiter: "Recruiter view: experience, projects and resume come first. Everything else stays here.",
+          developer: "Developer view: projects, skills and GenAI work come first. Everything else stays here.",
+          creative: "Creative view: GenAI Studio, gallery and writing come first. Everything else stays here."
+        };
+        const originalSections = Array.from(main.querySelectorAll(":scope > section[id]"))
+          .filter(section => section.id !== "home" && section.id !== "audience-guide");
+        const storageKey = "portfolio-audience";
+        let initialAudience = "all";
+
+        try {
+          const savedAudience = window.sessionStorage.getItem(storageKey);
+          if (Object.prototype.hasOwnProperty.call(sectionOrder, savedAudience)) {
+            initialAudience = savedAudience;
+          }
+        } catch (error) {
+          console.warn("Could not restore the saved audience view from sessionStorage.", error);
+        }
+
+        function selectAudience(audience, shouldScroll) {
+          const order = sectionOrder[audience];
+          if (!order) return;
+
+          const rank = new Map(order.map((id, index) => [id, index]));
+          const sortedSections = originalSections.slice().sort((left, right) =>
+            (rank.get(left.id) ?? order.length) - (rank.get(right.id) ?? order.length)
+          );
+          guide.after(...sortedSections);
+
+          controls.forEach(control => {
+            const selected = control.dataset.audience === audience;
+            control.setAttribute("aria-pressed", String(selected));
+          });
+          status.textContent = statusCopy[audience];
+          document.documentElement.dataset.audience = audience;
+          try {
+            window.sessionStorage.setItem(storageKey, audience);
+          } catch (error) {
+            console.warn("Could not save the audience view to sessionStorage.", error);
+          }
+
+          if (shouldScroll && sortedSections[0]) {
+            const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            window.scrollTo({
+              top: sortedSections[0].offsetTop - 80,
+              behavior: prefersReduced ? "auto" : "smooth"
+            });
+          }
+        }
+
+        controls.forEach(control => {
+          control.addEventListener("click", () => selectAudience(control.dataset.audience, true));
+        });
+        selectAudience(initialAudience, false);
+      })();
+
       // Dynamic copyright year
       const yearEl = document.getElementById('footer-year');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
