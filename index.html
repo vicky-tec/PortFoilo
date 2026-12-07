@@ -823,7 +823,7 @@
       display: none;
     }
 
-    #projects-carousel-track > .glass-card {
+    #projects-carousel-track>.glass-card {
       opacity: 0;
       transform: translateY(28px) scale(0.95);
       transition:
@@ -835,19 +835,19 @@
       will-change: transform, opacity;
     }
 
-    #projects-carousel-track > .glass-card.is-revealed {
+    #projects-carousel-track>.glass-card.is-revealed {
       opacity: 0.82;
       transform: translateY(0) scale(0.96);
     }
 
-    #projects-carousel-track > .glass-card.is-revealed.is-focused {
+    #projects-carousel-track>.glass-card.is-revealed.is-focused {
       opacity: 1;
       transform: translateY(0) scale(1);
       border-color: rgba(27, 196, 248, 0.35);
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), 0 0 28px rgba(27, 196, 248, 0.14);
     }
 
-    #projects-carousel-track > .glass-card.is-revealed:hover {
+    #projects-carousel-track>.glass-card.is-revealed:hover {
       opacity: 1;
       border-color: rgba(27, 196, 248, 0.55);
       box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65), 0 0 32px rgba(27, 196, 248, 0.22);
@@ -894,9 +894,9 @@
         scroll-behavior: auto !important;
       }
 
-      #projects-carousel-track > .glass-card,
-      #projects-carousel-track > .glass-card.is-revealed,
-      #projects-carousel-track > .glass-card.is-revealed.is-focused {
+      #projects-carousel-track>.glass-card,
+      #projects-carousel-track>.glass-card.is-revealed,
+      #projects-carousel-track>.glass-card.is-revealed.is-focused {
         opacity: 1 !important;
         transform: none !important;
         transition: border-color 0.2s ease !important;
@@ -1141,13 +1141,11 @@
       pointer-events: none;
       opacity: 0;
       border-radius: inherit;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(27, 196, 248, 0.14) 0px,
-        rgba(27, 196, 248, 0.14) 1px,
-        transparent 1px,
-        transparent 4px
-      );
+      background: repeating-linear-gradient(to bottom,
+          rgba(27, 196, 248, 0.14) 0px,
+          rgba(27, 196, 248, 0.14) 1px,
+          transparent 1px,
+          transparent 4px);
       transition: opacity 0.35s ease;
       z-index: 4;
     }
@@ -1160,13 +1158,11 @@
       top: -30%;
       pointer-events: none;
       opacity: 0;
-      background: linear-gradient(
-        to bottom,
-        transparent,
-        rgba(27, 196, 248, 0.35),
-        rgba(168, 85, 247, 0.22),
-        transparent
-      );
+      background: linear-gradient(to bottom,
+          transparent,
+          rgba(27, 196, 248, 0.35),
+          rgba(168, 85, 247, 0.22),
+          transparent);
       z-index: 5;
     }
 
@@ -1229,11 +1225,17 @@
     }
 
     @keyframes holoBeamSweep {
-      0% { top: -30%; }
-      100% { top: 110%; }
+      0% {
+        top: -30%;
+      }
+
+      100% {
+        top: 110%;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       .hero-holo-stage .hero-blob,
       .holo-ghost,
       .holo-beam,
@@ -2048,10 +2050,21 @@
       will-change: transform;
     }
 
-    .tech-marquee-item:nth-child(4n+1) { animation-delay: 0s; }
-    .tech-marquee-item:nth-child(4n+2) { animation-delay: -0.9s; }
-    .tech-marquee-item:nth-child(4n+3) { animation-delay: -1.8s; }
-    .tech-marquee-item:nth-child(4n+4) { animation-delay: -2.7s; }
+    .tech-marquee-item:nth-child(4n+1) {
+      animation-delay: 0s;
+    }
+
+    .tech-marquee-item:nth-child(4n+2) {
+      animation-delay: -0.9s;
+    }
+
+    .tech-marquee-item:nth-child(4n+3) {
+      animation-delay: -1.8s;
+    }
+
+    .tech-marquee-item:nth-child(4n+4) {
+      animation-delay: -2.7s;
+    }
 
     .tech-marquee-item:hover {
       background: rgba(27, 196, 248, 0.14);
@@ -2062,9 +2075,12 @@
     }
 
     @keyframes techWaveFloat {
-      0%, 100% {
+
+      0%,
+      100% {
         transform: translateY(-10px);
       }
+
       50% {
         transform: translateY(10px);
       }
@@ -2077,9 +2093,12 @@
       }
 
       @keyframes techWaveFloatMobile {
-        0%, 100% {
+
+        0%,
+        100% {
           transform: translateY(-6px);
         }
+
         50% {
           transform: translateY(6px);
         }
@@ -2097,6 +2116,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       .tech-marquee-track,
       .tech-marquee-item {
         animation: none !important;
@@ -2172,10 +2192,6 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600&family=Caveat&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'" />
-<<<<<<< HEAD
-  <link rel="stylesheet" href="/src/styles.css" />
-=======
->>>>>>> 417d6ea (Elevate portfolio UI, 3D hologram hero, interactive projects, and GenAI video showcase)
   <style>
     .audience-guide {
       padding: clamp(2.5rem, 6vw, 5rem) 0;
@@ -2190,10 +2206,7 @@
 
     .audience-guide__intro {
       margin-bottom: 1.5rem;
-<<<<<<< HEAD
-=======
       text-align: center;
->>>>>>> 417d6ea (Elevate portfolio UI, 3D hologram hero, interactive projects, and GenAI video showcase)
     }
 
     .audience-guide__intro h2 {
@@ -2222,10 +2235,7 @@
       display: flex;
       min-height: 76px;
       flex-direction: column;
-<<<<<<< HEAD
-=======
       align-items: center;
->>>>>>> 417d6ea (Elevate portfolio UI, 3D hologram hero, interactive projects, and GenAI video showcase)
       justify-content: center;
       gap: 0.35rem;
       padding: 1rem 1.125rem;
@@ -2233,11 +2243,7 @@
       border-radius: 0.875rem;
       background: #10151c;
       color: #fff;
-<<<<<<< HEAD
-      text-align: left;
-=======
       text-align: center;
->>>>>>> 417d6ea (Elevate portfolio UI, 3D hologram hero, interactive projects, and GenAI video showcase)
       cursor: pointer;
       transition: border-color 180ms ease, background-color 180ms ease;
     }
@@ -2267,18 +2273,12 @@
 
     .audience-guide__footer {
       display: flex;
-<<<<<<< HEAD
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-=======
       flex-direction: row;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       text-align: center;
       gap: 0.5rem 1.25rem;
->>>>>>> 417d6ea (Elevate portfolio UI, 3D hologram hero, interactive projects, and GenAI video showcase)
       margin-top: 1rem;
     }
 
@@ -2317,11 +2317,6 @@
       }
 
       .audience-guide__footer {
-<<<<<<< HEAD
-        align-items: flex-start;
-        flex-direction: column;
-=======
->>>>>>> 417d6ea (Elevate portfolio UI, 3D hologram hero, interactive projects, and GenAI video showcase)
         gap: 0.25rem;
       }
     }
@@ -2633,13 +2628,8 @@
         <span class="di-label">Lens</span>
       </a>
 
-<<<<<<< HEAD
-      <!-- About -->
-      <a href="#about" class="di-item" role="menuitem" aria-label="About">
-=======
       <!-- Who I'm -->
       <a href="#about" class="di-item" role="menuitem" aria-label="Who I'm">
->>>>>>> 417d6ea (Elevate portfolio UI, 3D hologram hero, interactive projects, and GenAI video showcase)
         <i class="di-icon fas fa-user"></i>
         <span class="di-label">Who I'm</span>
       </a>
@@ -2699,7 +2689,8 @@
   <!-- ===== / DYNAMIC ISLAND ===== -->
 
   <main>
-    <section id="home" class="min-h-screen flex items-center relative overflow-hidden parallax-section pt-24 pb-24 md:pt-20 md:pb-20">
+    <section id="home"
+      class="min-h-screen flex items-center relative overflow-hidden parallax-section pt-24 pb-24 md:pt-20 md:pb-20">
       <!-- React Bits: Galaxy Interactive WebGL Canvas -->
       <div id="hero-galaxy-bg" class="galaxy-container absolute inset-0 pointer-events-auto opacity-85 z-0"
         aria-hidden="true"></div>
@@ -2747,12 +2738,14 @@
               <span class="text-accent"><i class="fas fa-terminal text-lg"></i></span>
               <span id="typing-text" class="font-mono border-r-4 border-accent pr-1"></span>
             </h2>
-            <div class="text-gray-300 max-w-xl text-base md:text-lg leading-relaxed border-l-2 border-accent/40 pl-4 font-normal space-y-2">
+            <div
+              class="text-gray-300 max-w-xl text-base md:text-lg leading-relaxed border-l-2 border-accent/40 pl-4 font-normal space-y-2">
               <p class="text-white font-medium">
                 Turning Complex Data Into Intelligent Decisions.
               </p>
               <p>
-                I transform raw data into actionable insights and build intelligent systems that automate workflows, simplify complexity, and solve real-world problems.
+                I transform raw data into actionable insights and build intelligent systems that automate workflows,
+                simplify complexity, and solve real-world problems.
               </p>
             </div>
           </div>
@@ -2819,7 +2812,8 @@
             </svg>
           </div>
 
-          <div id="hero-holo-stage" class="hero-holo-stage relative w-72 h-72 md:w-96 md:h-96 z-10 flex justify-center items-center">
+          <div id="hero-holo-stage"
+            class="hero-holo-stage relative w-72 h-72 md:w-96 md:h-96 z-10 flex justify-center items-center">
             <div class="holo-hud-ring" aria-hidden="true"></div>
             <div class="hero-blob watercolor-profile-wrap">
               <img src="profile.jpg" width="979" height="1024" loading="eager" fetchpriority="high" decoding="async"
@@ -2952,43 +2946,11 @@
       <a href="#audience-guide" aria-label="Scroll down to explore"
         class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 text-gray-400 hover:text-accent transition-colors group">
         <span class="text-[10px] font-mono uppercase tracking-[0.25em]">Scroll Down</span>
-        <span class="w-5 h-8 rounded-full border border-white/25 group-hover:border-accent/70 flex items-start justify-center p-1 transition-colors">
+        <span
+          class="w-5 h-8 rounded-full border border-white/25 group-hover:border-accent/70 flex items-start justify-center p-1 transition-colors">
           <span class="w-1 h-2 rounded-full bg-accent animate-bounce"></span>
         </span>
       </a>
-    </section>
-
-    <section id="audience-guide" class="audience-guide" aria-labelledby="audience-guide-title">
-      <div class="container mx-auto px-6">
-        <div class="audience-guide__inner">
-          <div class="audience-guide__intro">
-            <h2 id="audience-guide-title">Where would you like to start?</h2>
-            <p>Choose a lens to bring the most relevant work forward. Nothing is hidden.</p>
-          </div>
-          <div class="audience-guide__choices" role="group" aria-label="Choose what to explore first">
-            <button class="audience-choice" type="button" data-audience="recruiter" aria-pressed="false">
-              <span class="audience-choice__title">Recruiter</span>
-              <span class="audience-choice__description">Experience, projects &amp; resume</span>
-            </button>
-            <button class="audience-choice" type="button" data-audience="developer" aria-pressed="false">
-              <span class="audience-choice__title">Developer</span>
-              <span class="audience-choice__description">Projects, tools &amp; technical work</span>
-            </button>
-            <button class="audience-choice" type="button" data-audience="creative" aria-pressed="false">
-              <span class="audience-choice__title">Creative</span>
-              <span class="audience-choice__description">GenAI Studio, gallery &amp; writing</span>
-            </button>
-          </div>
-          <div class="audience-guide__footer">
-            <p id="audience-status" class="audience-guide__status" role="status" aria-live="polite">
-              Explore everything in the portfolio's original order.
-            </p>
-            <button class="audience-all" type="button" data-audience="all" aria-pressed="true">
-              Explore everything <span aria-hidden="true">&rarr;</span>
-            </button>
-          </div>
-        </div>
-      </div>
     </section>
 
     <section id="audience-guide" class="audience-guide" aria-labelledby="audience-guide-title">
@@ -3102,7 +3064,8 @@
               I&rsquo;m a <strong class="text-white">Computer Science &amp; Data Analytics</strong> undergraduate at
               <strong class="text-white">IIT Patna</strong> from <strong class="text-white">Patna</strong>, <strong
                 class="text-white">Bihar</strong>,
-              interested in building practical solutions at the intersection of Data Analytics, Web Development, AI Automation &amp;
+              interested in building practical solutions at the intersection of Data Analytics, Web Development, AI
+              Automation &amp;
               Editing,
               with
               <strong class="text-white">10+ months of startup experience</strong>,
@@ -3125,7 +3088,8 @@
                   style="color: var(--color-accent-purple);">12+</span>
                 <span class="block font-mono text-[10px] uppercase tracking-widest text-gray-400">Projects</span>
               </div>
-              <a href="#certificates" class="glass-card rounded-2xl p-4 text-center hover:border-accent/40 transition-colors col-span-2 sm:col-span-1">
+              <a href="#certificates"
+                class="glass-card rounded-2xl p-4 text-center hover:border-accent/40 transition-colors col-span-2 sm:col-span-1">
                 <span class="block font-tech text-2xl font-bold mb-1 tabular-nums"
                   style="color: var(--color-accent-cyan);">19</span>
                 <span class="block font-mono text-[10px] uppercase tracking-widest text-gray-400">Certifications</span>
@@ -3286,9 +3250,9 @@
                   <div>
                     <h3 class="text-xl font-bold text-white flex items-center gap-2">
                       <span>Product Management Intern</span>
-                      <a href="https://www.linkedin.com/in/vicky-raj-090760282/"
-                        target="_blank" rel="noopener noreferrer"
-                        class="text-cyan-400 hover:text-white transition-colors text-sm" title="View Role on LinkedIn">
+                      <a href="https://www.linkedin.com/in/vicky-raj-090760282/" target="_blank"
+                        rel="noopener noreferrer" class="text-cyan-400 hover:text-white transition-colors text-sm"
+                        title="View Role on LinkedIn">
                         <i class="fas fa-external-link-alt"></i>
                       </a>
                     </h3>
@@ -3356,9 +3320,8 @@
                   <div>
                     <h3 class="text-xl font-bold text-white flex items-center gap-2">
                       <span>Library Science &amp; Content Systems Intern</span>
-                      <a href="https://www.linkedin.com/in/vicky-raj-090760282/"
-                        target="_blank" rel="noopener noreferrer"
-                        class="text-purple-400 hover:text-white transition-colors text-sm"
+                      <a href="https://www.linkedin.com/in/vicky-raj-090760282/" target="_blank"
+                        rel="noopener noreferrer" class="text-purple-400 hover:text-white transition-colors text-sm"
                         title="View Role on LinkedIn">
                         <i class="fas fa-external-link-alt"></i>
                       </a>
@@ -4253,21 +4216,15 @@
 
         <!-- Compact Upcoming Engineering Notes -->
         <div class="max-w-6xl mx-auto">
-<<<<<<< HEAD
-          <div class="flex flex-col items-start gap-2 justify-between border-b border-white/10 pb-3 mb-4 sm:flex-row sm:items-center">
-            <span
-              class="min-w-0 text-xs font-mono uppercase tracking-wider text-gray-400 font-semibold flex flex-wrap items-center gap-2">
-              <i class="fas fa-terminal text-xs text-accent"></i> Upcoming Engineering Notes
-=======
-          <div
-            class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 mb-4">
             <span
               class="min-w-0 text-xs font-mono uppercase tracking-wider text-gray-400 font-semibold flex items-center gap-2">
               <i class="fas fa-terminal text-xs text-accent shrink-0"></i>
               <span>Upcoming Engineering Notes</span>
->>>>>>> 417d6ea (Elevate portfolio UI, 3D hologram hero, interactive projects, and GenAI video showcase)
             </span>
-            <span class="text-[11px] font-mono text-gray-400 px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 shrink-0">In Progress</span>
+            <span
+              class="text-[11px] font-mono text-gray-400 px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 shrink-0">In
+              Progress</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -4279,9 +4236,11 @@
                 <i class="fas fa-microchip"></i>
               </div>
               <div class="min-w-0 flex-1">
-                <h4 class="text-sm font-bold text-white mb-1 leading-snug break-words">Building MAVI.ai: Local Hybrid Agents with Ollama
+                <h4 class="text-sm font-bold text-white mb-1 leading-snug break-words">Building MAVI.ai: Local Hybrid
+                  Agents with Ollama
                   &amp; RAG</h4>
-                <p class="text-gray-400 text-xs leading-relaxed">Combining on-device open LLMs, ChromaDB vector indexing,
+                <p class="text-gray-400 text-xs leading-relaxed">Combining on-device open LLMs, ChromaDB vector
+                  indexing,
                   and automated desktop execution.</p>
               </div>
             </div>
@@ -4294,7 +4253,8 @@
                 <i class="fas fa-chart-pie"></i>
               </div>
               <div class="min-w-0 flex-1">
-                <h4 class="text-sm font-bold text-white mb-1 leading-snug break-words">From Messy Datasets to Executive Power BI
+                <h4 class="text-sm font-bold text-white mb-1 leading-snug break-words">From Messy Datasets to Executive
+                  Power BI
                   Dashboards</h4>
                 <p class="text-gray-400 text-xs leading-relaxed">Practical guide on data cleaning in Python/SQL, Star
                   Schema modeling, and high-impact DAX metrics.</p>
