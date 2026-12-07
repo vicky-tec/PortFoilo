@@ -2162,6 +2162,22 @@
 
     /* === MOBILE TAP TARGETS & SPACING (Bing / Lighthouse) === */
     @media (max-width: 768px) {
+      #dynamic-island-nav.di-wa-visible {
+        left: calc(50% - 38px);
+        width: calc(100vw - 112px);
+      }
+
+      #dynamic-island-nav.di-wa-visible .di-pill {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      #dynamic-island-nav.di-wa-visible .di-pill::-webkit-scrollbar {
+        display: none;
+      }
+
       .di-item {
         min-width: 44px;
         min-height: 44px;
@@ -5276,25 +5292,23 @@
         const contactSection = document.getElementById('contact');
         const waBtn = document.getElementById('whatsapp-btn');
         if (!contactSection || !waBtn) return;
+        const nav = document.getElementById('dynamic-island-nav');
+
+        function setVisibility(isVisible) {
+          waBtn.classList.toggle('wa-visible', isVisible);
+          if (nav) nav.classList.toggle('di-wa-visible', isVisible);
+        }
 
         function checkVisibility() {
           const rect = contactSection.getBoundingClientRect();
           const inView = rect.top < window.innerHeight && rect.bottom > 0;
-          if (inView) {
-            waBtn.classList.add('wa-visible');
-          } else {
-            waBtn.classList.remove('wa-visible');
-          }
+          setVisibility(inView);
         }
 
         if ('IntersectionObserver' in window) {
           const observer = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                waBtn.classList.add('wa-visible');
-              } else {
-                waBtn.classList.remove('wa-visible');
-              }
+              setVisibility(entry.isIntersecting);
             });
           }, { threshold: 0.05 });
           observer.observe(contactSection);
